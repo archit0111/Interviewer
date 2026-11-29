@@ -1,3 +1,4 @@
+"use client";
 import Link from "next/link";
 
 export default function Footer() {
@@ -20,7 +21,7 @@ export default function Footer() {
           <Link href="/" className="hover:text-blue-800">Contact</Link>
         </nav>
 
-        <p className="flex items-center">All copyrights reserved © {new Date().getFullYear()} oratoai</p>
+        <p className="flex items-center">All copyrights reserved © 2026 oratoai</p>
       </div>
     </footer>
   );

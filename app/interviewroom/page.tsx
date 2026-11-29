@@ -390,11 +390,11 @@ export default function Interviewroom() {
                             </div>
                             : null}
 
-                        <div className="h-max w-full bg-blue-100 rounded-2xl p-4 mt-5">
-                            {results.length === 0 ?
+                        {results.length === 0 ?
+                            <div className="h-max w-full bg-blue-100 rounded-2xl p-4 mt-5">
                                 <div className="flex justify-center">You not given any answers...</div>
-                                : null}
-                        </div>
+                            </div>
+                            : null}
 
                         {overallEvaluation ? <div className="h-max w-full bg-blue-100 rounded-2xl p-4 mt-5">
                             <div className="min-h-24 rounded-xl border-2 bg-white/65 border-slate-300 p-4">
@@ -420,8 +420,8 @@ export default function Interviewroom() {
 
             </div>
             {phase === 'done' ?
-            <Footer/>
-            :null}
+                <Footer />
+                : null}
         </>
     )
 }

@@ -27,7 +27,7 @@ export default function Login() {
                         </div>
                     </div>
                     <div>
-                        <h1 className="text-2xl font-bold sm:text-4xl">Login</h1>
+                        <h1 className="text-2xl text-blue-950 font-bold sm:text-4xl">Login</h1>
                         <p className="mt-1 text-slate-600">Welcome back! Enter your details to continue.</p>
                     </div>
                     <form action="" className="space-y-5">
