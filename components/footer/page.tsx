@@ -15,13 +15,12 @@ export default function Footer() {
         </div>
 
         <nav aria-label="Footer" className="flex gap-5 font-medium">
-          <Link href="/about" className="hover:text-blue-800">About</Link>
-          <Link href="/privacy" className="hover:text-blue-800">Privacy</Link>
-          <Link href="/terms" className="hover:text-blue-800">Terms</Link>
-          <Link href="/contact" className="hover:text-blue-800">Contact</Link>
+          <Link href="/" className="hover:text-blue-800">About</Link>
+          <Link href="/" className="hover:text-blue-800">Progress</Link>
+          <Link href="/" className="hover:text-blue-800">Contact</Link>
         </nav>
 
-        <p>© {new Date().getFullYear()} oratoai</p>
+        <p className="flex items-center">All copyrights reserved © {new Date().getFullYear()} oratoai</p>
       </div>
     </footer>
   );
