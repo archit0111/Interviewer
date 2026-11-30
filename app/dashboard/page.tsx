@@ -4,13 +4,26 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Footer from "@/components/footer/page";
 import Navbar from "@/components/navbar/page";
-
-/* ---------- Mock data: replace with your API (GET /sessions, /stats) ---------- */
-const USER = { name: "Archit", streak: 6, weeklyGoal: 5, doneThisWeek: 3, readiness: 72 };
+import { IUser } from "@/types/user";
 
 
 export default function Dashboard() {
   const [greeting, setGreeting] = useState("Hi");
+  const [user, setUser] = useState<IUser>();
+
+
+  useEffect(() => {
+    const fetchUserData = async () => {
+      const res = await fetch("/api/dashboard");
+      const data = await res.json();
+      if (!res.ok) {
+        console.error("Error occered in fetching user data:", res.status, data.error);
+        return
+      }
+      setUser(data.user);
+    }
+    fetchUserData();
+  }, []);
 
   //for greetings
 
@@ -64,7 +77,7 @@ export default function Dashboard() {
                   <span aria-hidden>🔥</span> {USER.streak}-day streak. Keep it going today
                 </span> */}
                 <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl text-blue-950">
-                  {greeting}, {USER.name}. Confidence is a skill. Practice it.
+                  {greeting}, {user?.name}. Confidence is a skill. Practice it.
                 </h1>
                 <p className="mt-3 text-slate-500">
                   Knowing the answer is half the job. Saying it well is the other half.
@@ -80,23 +93,23 @@ export default function Dashboard() {
 
           <section className="grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Your stats">
             <div className="rounded-2xl border border-[#E3E6F5] bg-blue-100 p-5 shadow-sm ">
-              <p className={"text-sm text-blue-950"}>Session Completed</p>
-              <p className="mt-2 text-3xl font-semibold tracking-tight text-blue-950">N/A</p>
+              <p className={"text-sm text-blue-950"}>Longest Streak</p>
+              <p className="mt-2 text-3xl font-semibold tracking-tight text-blue-950">{user?.stats.longestStreak}</p>
             </div>
             <div className="rounded-2xl border border-[#E3E6F5] bg-blue-100 p-5 shadow-sm ">
+              <p className={"text-sm text-blue-950"}>Session Completed</p>
+              <p className="mt-2 text-3xl font-semibold tracking-tight text-blue-950">{user?.stats.sessionsCompleted}</p>
+            </div>
+            <div className="rounded-2xl border border-[#E3E6F5] bg-blue-100 p-5 shadow-sm">
               <p className={"text-sm text-blue-950"}>Average Score</p>
-              <p className="mt-2 text-3xl font-semibold tracking-tight text-blue-950">N/A</p>
+              <p className="mt-2 text-3xl font-semibold tracking-tight text-blue-950">{user?.stats.averageScore}</p>
             </div>
             <div className="rounded-2xl border border-[#E3E6F5] bg-blue-100 p-5 shadow-sm">
               <p className={"text-sm text-blue-950"}>Minutes practiced</p>
-              <p className="mt-2 text-3xl font-semibold tracking-tight text-blue-950">N/A</p>
-            </div>
-            <div className="rounded-2xl border border-[#E3E6F5] bg-blue-100 p-5 shadow-sm ">
-              <p className={"text-sm text-blue-950"}>Best Answers</p>
-              <p className="mt-2 text-3xl font-semibold tracking-tight text-blue-950">N/A</p>
+              <p className="mt-2 text-3xl font-semibold tracking-tight text-blue-950">{user?.stats.totalMinutes}</p>
             </div>
           </section>
-         
+
         </div>
       </main>
       <Footer />

@@ -80,7 +80,6 @@ export default function Interviewroom() {
                 body: JSON.stringify({ skills: selected, duration })
             });
             const data = await res.json();
-            console.log("API Response Data:", data);
             if (!res.ok) {
                 console.error("Failed to fetch questions:", res.status, data);
                 return
