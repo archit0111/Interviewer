@@ -9,7 +9,7 @@ const STEPS = [
 ];
 
 
-export default function Home() {
+export default function LandingPage() {
 
   return (
     <>
@@ -65,7 +65,7 @@ export default function Home() {
         </section>
 
         <section className="m-5 justify-center items-center flex mt-10">
-          <Link href={'/'} className="p-3 bg-amber-400 rounded-2xl px-7 border-2 transition border-amber-500 hover:ring-2 hover:ring-amber-300 hover:bg-amber-500/85">
+          <Link href={'/dashboard'} className="p-3 bg-amber-400 rounded-2xl px-7 border-2 transition border-amber-500 hover:ring-2 hover:ring-amber-300 hover:bg-amber-500/85">
             <span className="font-semibold text-black/95">Appear for Interview</span>
           </Link>
         </section>
