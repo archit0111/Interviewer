@@ -14,7 +14,8 @@ export default function Login() {
     const [loading, setLoading] = useState(false);
     const router = useRouter();
 
-    const handelSubmit = async () => {
+    const handelSubmit = async (e: any) => {
+        e.preventDefault();
         const cleanEmail = email.trim().toLowerCase();
         if (name.trim().length < 2) return setError("Please enter your name.");
         if (!/^\S+@\S+\.\S+$/.test(cleanEmail)) return setError("Please enter a valid email address.");
@@ -35,10 +36,10 @@ export default function Login() {
             router.refresh();
         } catch (e) {
             setError(e instanceof TypeError
-                    ? "Could not reach the server. Check your internet and try again."
-                    : (e as Error).message
+                ? "Could not reach the server. Check your internet and try again."
+                : (e as Error).message
             );
-        }finally{
+        } finally {
             setLoading(false);
         }
     }
@@ -59,7 +60,7 @@ export default function Login() {
                         <h1 className="text-2xl text-blue-950 font-bold sm:text-4xl">Signup</h1>
                         <p className="mt-1 text-slate-600">Welcome at OratoAI! Enter your details to continue.</p>
                     </div>
-                    <form onSubmit={handelSubmit} className="space-y-5">
+                    <form onSubmit={(e) => handelSubmit(e)} className="space-y-5">
 
                         {error !== "" && (
                             <p role="alert" className="rounded-xl bg-red-200 px-4 py-3 text-sm font-medium text-red-600">
@@ -91,15 +92,21 @@ export default function Login() {
                         </div>
                         <div className="px-2">
                             <button type="submit"
+                                disabled={loading}
                                 className="text-blue-950/85 w-full mt-8 font-bold bg-green-300 px-4 py-3 rounded-2xl border-2 border-green-500 hover:shadow-lg transition hover:shadow-green-500 focus:ring-2 focus:ring-green-400">
-                                Signup
+                                {loading ?
+                                    <div className="font-bold text-blue-950 flex justify-center items-center gap-1">
+                                        <div className="rounded-full border-4 border-blue-950 border-t-transparent animate-spin w-6 h-6"></div>
+                                        <p>Please wait...</p>
+                                    </div>
+                                    : "Signup"}
                             </button>
 
                             <p className="flex justify-center items-center p-2 mt-2 text-slate-500 text-sm gap-1">
                                 <span>Already have an account?</span>
                                 <Link href="/auth/login"
                                     className="text-sm text-blue-700 hover:text-blue-900 hover:underline">
-                                    {loading?<div className="font-bold text-blue-950 flex items-center gap-1"><div className="rounded-full border-4 border-blue-950 border-t-transparent animate-spin w-6 h-6"></div>Please wait...</div>:"Signup"}
+                                    Login
                                 </Link>
                             </p>
                         </div>

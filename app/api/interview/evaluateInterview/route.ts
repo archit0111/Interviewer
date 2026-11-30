@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { GoogleGenAI } from "@google/genai";
+import { getCurrentUser } from "@/lib/session";
+import Interview from "@/model/interview";
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
@@ -75,6 +77,12 @@ All scores are numbers in steps of 0.5 between 1 and 5. confidencePercentage is 
 
 
 export async function POST(req: NextRequest) {
+
+    const sessionUser = await getCurrentUser();
+    if (!sessionUser) {
+        return NextResponse.json({ error: "Unauthorize" }, { status: 401 });
+    }
+
     try {
         const body = await req.json();
         const { results } = body;
@@ -121,8 +129,14 @@ export async function POST(req: NextRequest) {
         };
 
         // console.log(overallResult);
+        const resultwithUser = {
+            userId:sessionUser.userId,
+            ...overallResult
+        }
 
-        return NextResponse.json({ overallResult });
+        await Interview.create(resultwithUser);
+
+        return NextResponse.json({ overallResult },{status:200});
 
     } catch (e) {
         console.error("POST /api/interview/evaluate error:", e);

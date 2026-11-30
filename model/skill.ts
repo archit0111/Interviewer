@@ -9,6 +9,6 @@ const skillSchema = new mongoose.Schema({
     description: { type: String, trim: true },
 },{timestamps:true});
 
-const Skill = mongoose.model("skill", skillSchema,"skills");
+const Skill = mongoose.models.skill || mongoose.model("skill", skillSchema,"skills");
 
 export default Skill;

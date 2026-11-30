@@ -4,7 +4,7 @@ import { verifySessionToken, SESSION_COOKIE_NAME } from "./lib/auth";
 const PROTECTED_ROUTES = ["/dashboard", "/interviewroom", "/profile"];
 const AUTH_ROUTES = ["/auth/login", "/auth/signup"];
 
-export async function middleware(req: NextRequest) {
+export async function proxy(req: NextRequest) {
     const { pathname } = req.nextUrl;
 
     if (
@@ -23,7 +23,7 @@ export async function middleware(req: NextRequest) {
     const isAuthPage = AUTH_ROUTES.some((route) => pathname.startsWith(route));
 
     if (isProtected && !session) {
-        NextResponse.redirect('/auth/login');
+        return NextResponse.redirect(new URL("/auth/login", req.url));
     }
 
     if (isAuthPage && session) {
