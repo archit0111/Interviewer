@@ -2,16 +2,44 @@
 import { Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react"
+import { useRouter } from "next/navigation";
 
 export default function Login() {
 
-    const [error, setError] = useState(false);
+    const [error, setError] = useState("");
+    const [loading,setLoading]=useState(false);
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
+    const router = useRouter();
 
     const handelSubmit = async () => {
+        const cleanEmail = email.trim().toLowerCase();
+        if (!/^\S+@\S+\.\S+$/.test(cleanEmail)) return setError("Please enter a valid email address.");
+        if (password.length < 6) return setError("Your password needs atleast 6 characters.");
+        if (password.length > 72) return setError("Your password can be at most 72 characters.");
 
+        setLoading(true);
+        try {
+            const res = await fetch("/api/auth/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email: cleanEmail, password })
+            });
+
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error ?? "Something went wrong while signin. Please try again.");
+            router.push("/dashboard");
+            router.refresh();
+
+        } catch (e) {
+            setError(e instanceof TypeError
+                    ? "Could not reach the server. Check your internet and try again."
+                    : (e as Error).message
+            );
+        }finally{
+            setLoading(false);
+        }
     }
 
     return (
@@ -30,9 +58,9 @@ export default function Login() {
                         <h1 className="text-2xl text-blue-950 font-bold sm:text-4xl">Login</h1>
                         <p className="mt-1 text-slate-600">Welcome back! Enter your details to continue.</p>
                     </div>
-                    <form action="" className="space-y-5">
+                    <form onSubmit={handelSubmit} className="space-y-5">
 
-                        {error && (
+                        {error !== "" && (
                             <p role="alert" className="rounded-xl bg-red-200 px-4 py-3 text-sm font-medium text-red-600">
                                 {error}
                             </p>
@@ -61,7 +89,7 @@ export default function Login() {
                         <div className="px-2">
                             <button type="submit"
                                 className="text-blue-950/85 w-full mt-8 font-bold bg-green-300 px-4 py-3 rounded-2xl border-2 border-green-500 hover:shadow-lg transition hover:shadow-green-500 focus:ring-2 focus:ring-green-400">
-                                Login
+                                {loading?<div className="font-bold text-blue-950 flex items-center gap-1"><div className="rounded-full border-4 border-blue-950 border-t-transparent animate-spin w-6 h-6"></div>Please wait...</div>:"Login"}
                             </button>
 
                             <p className="flex justify-center items-center p-2 mt-2 text-slate-500 text-sm gap-1">

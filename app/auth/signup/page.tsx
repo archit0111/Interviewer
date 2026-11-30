@@ -1,18 +1,46 @@
 "use client"
 import { Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react"
 
 export default function Login() {
 
-    const [error, setError] = useState(false);
-    const [name,setName]=useState("")
+    const [error, setError] = useState("");
+    const [name, setName] = useState("")
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const router = useRouter();
 
     const handelSubmit = async () => {
+        const cleanEmail = email.trim().toLowerCase();
+        if (name.trim().length < 2) return setError("Please enter your name.");
+        if (!/^\S+@\S+\.\S+$/.test(cleanEmail)) return setError("Please enter a valid email address.");
+        if (password.length < 6) return setError("Your password needs atleast 6 characters.");
+        if (password.length > 72) return setError("Your password can be at most 72 characters.");
 
+        setLoading(true);
+        try {
+            const res = await fetch("/api/auth/signup", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name: name.trim(), email: cleanEmail, password })
+            });
+
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error ?? "Could not create your account. Please try again.");
+            router.push("/dashboard");
+            router.refresh();
+        } catch (e) {
+            setError(e instanceof TypeError
+                    ? "Could not reach the server. Check your internet and try again."
+                    : (e as Error).message
+            );
+        }finally{
+            setLoading(false);
+        }
     }
 
     return (
@@ -31,9 +59,9 @@ export default function Login() {
                         <h1 className="text-2xl text-blue-950 font-bold sm:text-4xl">Signup</h1>
                         <p className="mt-1 text-slate-600">Welcome at OratoAI! Enter your details to continue.</p>
                     </div>
-                    <form action="" className="space-y-5">
+                    <form onSubmit={handelSubmit} className="space-y-5">
 
-                        {error && (
+                        {error !== "" && (
                             <p role="alert" className="rounded-xl bg-red-200 px-4 py-3 text-sm font-medium text-red-600">
                                 {error}
                             </p>
@@ -71,7 +99,7 @@ export default function Login() {
                                 <span>Already have an account?</span>
                                 <Link href="/auth/login"
                                     className="text-sm text-blue-700 hover:text-blue-900 hover:underline">
-                                    Login
+                                    {loading?<div className="font-bold text-blue-950 flex items-center gap-1"><div className="rounded-full border-4 border-blue-950 border-t-transparent animate-spin w-6 h-6"></div>Please wait...</div>:"Signup"}
                                 </Link>
                             </p>
                         </div>
