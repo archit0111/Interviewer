@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 export type EnglishLevel = "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
 export type ToneQuality = "average" | "better" | "best";
 
@@ -6,8 +7,9 @@ export interface SkillScoreItem {
   score: number;
 }
 
-// 1. Interface for your final mapped object
+// 1. Interface for final mapped object
 export interface IEvaluation {
+  userId?: mongoose.Types.ObjectId;
   skillScores: SkillScoreItem[];
 
   englishScore: number;

@@ -15,7 +15,7 @@ export default function Dashboard() {
   useEffect(() => {
     const fetchUserData = async () => {
       const res = await fetch("/api/dashboard");
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         console.error("Error occered in fetching user data:", res.status, data.error);
         return
@@ -83,7 +83,7 @@ export default function Dashboard() {
                   Knowing the answer is half the job. Saying it well is the other half.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <Link href={'/'} className="p-3 bg-white/60 hover:bg-slate-400/40  rounded-2xl px-4">
+                  <Link href={'/dashboard'} className="p-3 bg-white/60 hover:bg-slate-400/40  rounded-2xl px-4">
                     <span className="font-semibold text-black/95">Review last session</span>
                   </Link>
                 </div>

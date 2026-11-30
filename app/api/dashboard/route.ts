@@ -3,24 +3,24 @@ import connectDB from "@/lib/db";
 import User from "@/model/user";
 import { getCurrentUser } from "@/lib/session";
 
-export default async function (){
+export async function GET() {
 
-    const user = await getCurrentUser();
-    if(!user){
-        return NextResponse.json({error:"Unauthorized"}, {status:401})
+    const sessionUser = await getCurrentUser();
+    if (!sessionUser) {
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const email = user.email;
+    const cleanEmail = String(sessionUser.email || "").trim().toLowerCase();
 
-    try{
+    try {
         await connectDB();
-        const user = await User.findOne({email:email});
-        if(!user){
-            return NextResponse.json({error:"User not found"},{status:404});
+        const dbuser = await User.findOne({ email: cleanEmail });
+        if (!dbuser) {
+            return NextResponse.json({ error: "User not found" }, { status: 404 });
         }
-        return NextResponse.json({user:user},{status:200});
-    }catch(e){
-        return NextResponse.json({error:"Internal server error."},{status:500});
+        return NextResponse.json({ user: dbuser }, { status: 200 });
+    } catch (e) {
+        return NextResponse.json({ error: "Internal server error." }, { status: 500 });
     }
 }
 

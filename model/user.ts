@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema({
     name: { type: String, required: true, trim: true },
-    email: { type: String, required: true, unique: true, lowercase: true, trim: true },
+    email: { type: String, required: true, unique: true, lowercase: true, trim: true, index:true },
     password: { type: String, select: false },
     authProvider: { type: String, enum: ["local", "google"], default: "local" },
     avatarUrl: String,
@@ -15,9 +15,9 @@ const userSchema = new mongoose.Schema({
       longestStreak: { type: Number, default: 0 },
       lastPracticeDate: Date,
     }
-})
+},{timestamps:true});
 
-const User = mongoose.model("user", userSchema);
+const User = mongoose.models.user || mongoose.model("user", userSchema);
 
 export default User;
 

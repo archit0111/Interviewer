@@ -124,6 +124,7 @@ export default function Interviewroom() {
 
     useEffect(() => {
         const nextQuestion = async () => {
+            stop();
 
             //for next Question
 
@@ -143,7 +144,7 @@ export default function Interviewroom() {
                 const res = await fetch('/api/interview/evaluateAnswer', {
                     "method": "POST",
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ question: currentQuestion?.question, answer: transcript })
+                    body: JSON.stringify({ question: currentQuestion?.question, answer: transcript+interim })
                 });
                 const data = await res.json();
                 if (!res.ok) {
