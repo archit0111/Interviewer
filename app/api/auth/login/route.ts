@@ -15,7 +15,8 @@ export async function POST(req: Request) {
         }
 
         const normalizedEmail = email.toLowerCase().trim();
-        const user = await User.findOne({ email: normalizedEmail }).select("+passowd");
+        const user = await User.findOne({ email: normalizedEmail }).select("+password");
+        console.log(user);
         if (!user || !user.password) {
             return NextResponse.json(
                 { error: "Invalid email or passsword." },
