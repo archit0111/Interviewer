@@ -13,23 +13,23 @@ declare global{
     var mongooseCache:MongooseCache;
 }
 
-const catched:MongooseCache = global.mongooseCache ?? {promise:null};
+const cached:MongooseCache = global.mongooseCache ?? {promise:null};
 
 if(!global.mongooseCache){
-    global.mongooseCache = catched;
+    global.mongooseCache = cached;
 }
 
 export default async function connectDB():Promise<typeof mongoose>{
     if(mongoose.connection.readyState === 1){
         return mongoose;
     }
-    if(!catched.promise){
-        catched.promise = mongoose.connect(MongoDB_URI!,{bufferCommands:false});
+    if(!cached.promise){
+        cached.promise = mongoose.connect(MongoDB_URI!,{bufferCommands:false});
     }
     try{
-        await catched.promise;
+        await cached.promise;
     }catch(e){
-        catched.promise = null;
+        cached.promise = null;
         throw e;
     }
     return mongoose;
