@@ -20,7 +20,7 @@ if(!global.mongooseCache){
 }
 
 export default async function connectDB():Promise<typeof mongoose>{
-    if(mongoose.connection.readyState >=1){
+    if(mongoose.connection.readyState === 1){
         return mongoose;
     }
     if(!catched.promise){
