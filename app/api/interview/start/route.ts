@@ -2,7 +2,7 @@ import Question from "@/model/question";
 import { NextRequest, NextResponse } from "next/server";
 import connectDB from "@/lib/db";
 
-export async function POST(req: NextRequest, res: NextResponse) {
+export async function POST(req: NextRequest) {
 
     function shuffleArray<T>(array: T[]): T[] {
         const shuffled = [...array]; // Create a copy so original arrays stay untouched
