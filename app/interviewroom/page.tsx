@@ -144,7 +144,7 @@ export default function Interviewroom() {
                 const res = await fetch('/api/interview/evaluateAnswer', {
                     "method": "POST",
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ question: currentQuestion?.question, answer: transcript+interim })
+                    body: JSON.stringify({ question: currentQuestion?.question, answer: transcript + interim })
                 });
                 const data = await res.json();
                 if (!res.ok) {
@@ -192,6 +192,8 @@ export default function Interviewroom() {
                 setOverallEvaluation(data.overallResult);
             } catch (e) {
                 console.error("Error in evaluation", e);
+            } finally {
+                setEvaluating(false); // ✅ Always resets loading state, even on 503/500 errors
             }
         };
         evaluateInterview();

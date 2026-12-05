@@ -1,10 +1,18 @@
 "use client"
 import { Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react"
+import { useState, Suspense } from "react"
 import { useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 
-export default function Login() {
+const ERROR_MESSAGES: Record<string, string> = {
+    oauth_state: "Login session expired or was invalid. Please try signing in with Google again.",
+    oauth_token: "Could not verify your Google login token. Please try again.",
+    unverified_email: "Your Google email address is not verified.",
+    oauth_failed: "Google sign-in failed. Please try again or use email and password.",
+};
+
+function LoginForm() {
 
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
@@ -12,6 +20,11 @@ export default function Login() {
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
     const router = useRouter();
+    const searchParams = useSearchParams();
+    const errorCode = searchParams.get("error");
+    const errorMessage = errorCode
+        ? ERROR_MESSAGES[errorCode] || "Something went wrong during sign-in. Please try again."
+        : ""
 
     const handelSubmit = async (e: any) => {
         e.preventDefault();
@@ -67,6 +80,11 @@ export default function Login() {
                                 {error}
                             </p>
                         )}
+                        {errorMessage !== "" && (
+                            <p role="alert" className="rounded-xl bg-red-200 px-4 py-3 text-sm font-medium text-red-600">
+                                {errorMessage}
+                            </p>
+                        )}
 
                         <div>
                             <label htmlFor="email" className="text-sm font-semibold text-blue-950">Email</label>
@@ -109,8 +127,46 @@ export default function Login() {
                             </p>
                         </div>
                     </form>
+                    <a href={'/api/auth/google'}
+                        className="text-blue-950/85 flex items-center gap-1 justify-center w-full mt-8 font-bold bg-white px-4 py-3 rounded-2xl border-2 border-gray-500 hover:shadow-lg transition hover:shadow-gray-500 focus:ring-2 focus:ring-gray-400">
+                        <span>
+                            <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    fill="#4285F4"
+                                    d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+                                />
+                                <path
+                                    fill="#34A853"
+                                    d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
+                                />
+                                <path
+                                    fill="#FBBC05"
+                                    d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
+                                />
+                                <path
+                                    fill="#EA4335"
+                                    d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
+                                />
+                            </svg>
+                        </span>
+                        <span>Continue with Google</span>
+                    </a>
                 </section>
             </main>
         </>
+    )
+}
+
+export default function Login() {
+    return (
+        <Suspense fallback={
+            <div className="h-max w-full bg-blue-100 rounded-2xl p-4 mt-5">
+                <div className="min-h-24 flex justify-center items-center gap-2 rounded-xl border-2 bg-white/65 border-slate-300 p-4">
+                    <div className="rounded-full border-4 border-blue-950 border-t-transparent animate-spin w-6 h-6"></div>Evaluating Results...
+                </div>
+            </div>
+        }>
+            <LoginForm />
+        </Suspense>
     )
 }
