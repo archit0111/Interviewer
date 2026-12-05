@@ -1,9 +1,10 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { connection, NextRequest, NextResponse } from 'next/server';
 import connectDB from "@/lib/db";
 import User from "@/model/user";
 import { createSessionToken, SESSION_COOKIE_NAME } from "@/lib/auth";
 
 export async function GET(req: NextRequest) {
+    await connection();
     const appUrl = process.env.NEXT_PUBLIC_APP_URL;
 
     try {
