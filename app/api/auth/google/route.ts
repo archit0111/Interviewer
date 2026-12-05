@@ -1,7 +1,8 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import crypto from "crypto";
 
 export async function GET() {
+    await connection();
     const clientId = process.env.GOOGLE_CLIENT_ID;
 
     if (!clientId) {
