@@ -3,6 +3,7 @@ import connectDB from "@/lib/db";
 import User from "@/model/user";
 import { createSessionToken, SESSION_COOKIE_NAME } from "@/lib/auth";
 
+export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
     const appUrl = process.env.NEXT_PUBLIC_APP_URL;
