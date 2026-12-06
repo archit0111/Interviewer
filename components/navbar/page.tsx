@@ -1,7 +1,11 @@
 import Link from "next/link";
 import {User2} from "lucide-react"
 
-export default function Navbar(){
+interface NavProp{
+    profilePic?:string | null
+}
+
+export default function Navbar({profilePic=null}:NavProp){
 
     return(
         <>
@@ -15,12 +19,16 @@ export default function Navbar(){
                     <p className="text-xl font-bold lg:2xl text-blue-950">orato<span className="text-orange-500">ai</span></p>
                 </div>
             </div>
-            <div className="gap-4 flex text-sm font-semibold text-slate-700 items-center">
-                <Link href={'/'} className="hover:text-blue-800">Progress</Link>
+            <div className="gap-4 pr-1 flex text-sm font-semibold text-slate-700 items-center">
+                <Link href={""} className="hover:text-blue-800">Progress</Link>
                 <Link href={'/'} className="hover:text-blue-800">About Us</Link>
-                <button className="w-8 h-8 rounded-full hover:bg-blue-200 focus:bg-blue-300 bg-gray-200 justify-center flex items-center">
-                    <User2 size={22} className="bg-white rounded-full p-0.5 hover:text-blue-800"/>
-                </button>
+                <Link
+                href={'/profile'}
+                 className="w-8 h-8 rounded-full overflow-clip hover:bg-blue-200 focus:bg-blue-300 bg-gray-200 justify-center flex items-center">
+                    {profilePic?
+                    <img src={profilePic} alt="profile_pic" className="h-6 w-6 rounded-full" />
+                    :<User2 size={22} className="bg-white rounded-full p-0.5 hover:text-blue-800"/>}
+                </Link>
             </div>
         </div>
         </>

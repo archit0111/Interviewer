@@ -13,4 +13,6 @@ export interface IUser {
     longestStreak: number;
     lastPracticeDate?: Date;
   };
+  createdAt?: string | Date;
+  updatedAt?: string | Date;
 }

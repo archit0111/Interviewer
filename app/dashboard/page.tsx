@@ -43,7 +43,7 @@ export default function Dashboard() {
 
   return (
     <>
-      <Navbar />
+      <Navbar profilePic={user?.avatarUrl}/>
       <main className="min-h-screen bg-[#F6F7FB]">
         <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
 
