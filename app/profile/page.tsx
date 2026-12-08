@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { IUser } from "@/types/user";
 import { useRouter } from "next/navigation";
 
-const card = "";
 
 export default function ProfilePage() {
 
