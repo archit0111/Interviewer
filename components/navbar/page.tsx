@@ -21,7 +21,7 @@ export default function Navbar({profilePic=null}:NavProp){
             </div>
             <div className="gap-4 pr-1 flex text-sm font-semibold text-slate-700 items-center">
                 <Link href={""} className="hover:text-blue-800">Progress</Link>
-                <Link href={'/'} className="hover:text-blue-800">About Us</Link>
+                <Link href={'/about'} className="hover:text-blue-800">About Us</Link>
                 <Link
                 href={'/profile'}
                  className="w-8 h-8 rounded-full overflow-clip hover:bg-blue-200 focus:bg-blue-300 bg-gray-200 justify-center flex items-center">

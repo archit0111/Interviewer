@@ -34,8 +34,8 @@ export default function AboutPage() {
     <>
       <Navbar />
       <main className="min-h-screen p-4 bg-blue-50">
-        {/* Hero */}
-        <section className="m-5 mt-10">
+        <div className="max-w-7xl place-self-center">
+          <section className="m-5 mt-10">
           <div className="bg-blue-100 p-6 lg:p-10 rounded-2xl">
             <div className="flex items-center gap-3">
               <img
@@ -58,7 +58,6 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* What we believe */}
         <section className="m-5 mt-10">
           <h2 className="text-2xl lg:text-3xl font-bold text-blue-950">
             What we believe
@@ -73,7 +72,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* What we measure */}
+
         <section className="m-5 mt-10">
           <div className="rounded-2xl bg-white p-6 lg:p-10 shadow-sm">
             <h2 className="text-2xl lg:text-3xl font-bold text-blue-950">
@@ -93,7 +92,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* CTA */}
+
         <section className="m-5 mt-10 mb-10 flex flex-col items-center text-center">
           <h2 className="text-xl lg:text-2xl font-bold text-blue-950">
             Ready to hear how you sound?
@@ -116,6 +115,7 @@ export default function AboutPage() {
             </Link>
           </div>
         </section>
+        </div>
       </main>
       <Footer />
     </>
