@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
     }
 
     try {
-        connectDB();
+        await connectDB();
         const body = await req.json();
         const { skills, duration } = body;
         if (!skills || !duration) {
@@ -55,19 +55,19 @@ export async function POST(req: NextRequest) {
                 $facet: {
                     easy: [
                         { $match: { category: "technical", difficulty: "easy" } },
-                        { $limit: minutes < 10 ? 3 : 5 },
+                        { $limit: minutes < 10 ? 3 : minutes < 30 ? 5 : 10 },
                     ],
                     medium: [
                         { $match: { category: "technical", difficulty: "medium" } },
-                        { $limit: minutes > 10 ? 8 : 2 },
+                        { $limit: minutes < 10 ? 2 : minutes < 30 ? 5 : 9 },
                     ],
                     hard: [
                         { $match: { category: "technical", difficulty: "hard" } },
-                        { $limit: minutes < 10 ? 2 : 4 },
+                        { $limit: minutes < 10 ? 2 : minutes < 30 ? 5 : 9 },
                     ],
                     behavioral: [
                         { $match: { category: "behavioral" } },
-                        { $limit: onlyHr ? minutes : minutes < 10 ? 1 : 4 },
+                        { $limit: onlyHr ? minutes : minutes < 10 ? 1 : minutes < 30 ? 4 : 5 },
                     ],
                 },
             }
@@ -75,7 +75,7 @@ export async function POST(req: NextRequest) {
 
         const { easy, medium, hard, behavioral } = result[0];
 
-        const questionList = [...easy, ...shuffleArray([medium, ...hard, ...behavioral])];
+        const questionList = [...easy, ...shuffleArray([...medium, ...hard, ...behavioral])];
 
         return NextResponse.json({ questions: questionList, duration: minutes }, { status: 200 });
 
