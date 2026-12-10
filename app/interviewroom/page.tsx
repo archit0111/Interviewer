@@ -128,7 +128,7 @@ export default function Interviewroom() {
 
             //for next Question
 
-            if (quesCount > questions.length) {
+            if (quesCount >= questions.length) {
                 return
             } else {
                 setCurrentQuestion(questions[quesCount]);
@@ -322,12 +322,16 @@ export default function Interviewroom() {
                                     </button>
                                 </div>
                                 <div>
-                                    {quesCount !== questions?.length ? <button
+                                    {quesCount+1 !== questions?.length ?
+                                    
+                                    <button
+                                    disabled={interim?true:false}
                                         onClick={() => setQuesCount(prev => prev + 1)}
-                                        className="flex items-center gap-1 px-3 text-white hover:shadow-lg lg:px-5 lg:p-4 bg-blue-800 border-2 border-blue-800 hover:border-2 hover:border-blue-950 hover:shadow-blue-950 rounded-xl  p-2">
+                                        className="flex disabled:cursor-not-allowed items-center gap-1 px-3 text-white hover:shadow-lg lg:px-5 lg:p-4 bg-blue-800 border-2 border-blue-800 hover:border-2 hover:border-blue-950 hover:shadow-blue-950 rounded-xl  p-2">
                                         <ForwardIcon />
                                         <span className="lg:text-lg text-sm font-semibold">Next Question</span>
-                                    </button> :
+                                    </button>
+                                    :
                                         <button
                                             onClick={handleSubmit}
                                             className="flex items-center gap-1 px-3 text-white hover:shadow-lg lg:px-5 lg:p-4 bg-blue-800 border-2 border-blue-800 hover:border-2 hover:border-blue-950 hover:shadow-blue-950 rounded-xl  p-2">
