@@ -71,12 +71,12 @@ export default function Dashboard() {
           </section>
 
           <div className="flex justify-center items-center mb-10">
-            <Link href={'/interviewroom'} className="p-3 bg-amber-400 rounded-2xl px-4 hover:bg-green-500/85 focus:bg-green-500">
+            <Link href={'/interviewroom'} className="p-3 hover:-translate-y-0.5 hover:shadow-lg transition duration-200 bg-amber-400 rounded-2xl px-4 hover:bg-green-500/85 focus:bg-green-500">
               <span className="font-semibold text-black/95">Appear for Interview</span>
             </Link>
           </div>
 
-          <section className="rounded-3xl bg-blue-100 p-6 sm:p-8">
+          <section className="rounded-3xl hover:-translate-y-0.5 hover:shadow-lg transition duration-200 bg-blue-100 p-6 sm:p-8">
             <div className="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
               <div className="max-w-xl">
                 {/* <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm">
@@ -89,7 +89,7 @@ export default function Dashboard() {
                   Knowing the answer is half the job. Saying it well is the other half.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <Link href={'/dashboard'} className="p-3 bg-white/60 hover:bg-slate-400/40  rounded-2xl px-4">
+                  <Link href={'/dashboard'} className="p-3 hover:-translate-y-0.5 hover:shadow-lg transition duration-200 bg-white/60 hover:bg-white/85 hover:ring-2 hover:ring-slate-300 border border-slate-400/85  rounded-2xl px-4">
                     <span className="font-semibold text-black/95">Review last session</span>
                   </Link>
                 </div>
@@ -98,19 +98,19 @@ export default function Dashboard() {
           </section>
 
           <section className="grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Your stats">
-            <div className="rounded-2xl border border-[#E3E6F5] bg-blue-100 p-5 shadow-sm ">
+            <div className="rounded-2xl hover:-translate-y-0.5 hover:shadow-lg transition duration-200 border border-[#E3E6F5] bg-blue-100 p-5 shadow-sm ">
               <p className={"text-sm text-blue-950"}>Longest Streak</p>
               <p className="mt-2 text-3xl font-semibold tracking-tight text-blue-950">{user?.stats.longestStreak}</p>
             </div>
-            <div className="rounded-2xl border border-[#E3E6F5] bg-blue-100 p-5 shadow-sm ">
+            <div className="rounded-2xl hover:-translate-y-0.5 hover:shadow-lg transition duration-200 border border-[#E3E6F5] bg-blue-100 p-5 shadow-sm ">
               <p className={"text-sm text-blue-950"}>Session Completed</p>
               <p className="mt-2 text-3xl font-semibold tracking-tight text-blue-950">{user?.stats.sessionsCompleted}</p>
             </div>
-            <div className="rounded-2xl border border-[#E3E6F5] bg-blue-100 p-5 shadow-sm">
+            <div className="rounded-2xl hover:-translate-y-0.5 hover:shadow-lg transition duration-200 border border-[#E3E6F5] bg-blue-100 p-5 shadow-sm">
               <p className={"text-sm text-blue-950"}>Average Score</p>
               <p className="mt-2 text-3xl font-semibold tracking-tight text-blue-950">{user?.stats.averageScore} <span className="text-base font-medium text-slate-500">/5</span></p>
             </div>
-            <div className="rounded-2xl border border-[#E3E6F5] bg-blue-100 p-5 shadow-sm">
+            <div className="rounded-2xl hover:-translate-y-0.5 hover:shadow-lg transition duration-200 border border-[#E3E6F5] bg-blue-100 p-5 shadow-sm">
               <p className={"text-sm text-blue-950"}>Minutes practiced</p>
               <p className="mt-2 text-3xl font-semibold tracking-tight text-blue-950">{user?.stats.totalMinutes}</p>
             </div>

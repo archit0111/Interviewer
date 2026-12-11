@@ -58,7 +58,7 @@ export async function POST() {
                     "stats.averageScore": stats.avgOverallScore
                 },
             },
-            { new: true, projection: { stats: 1 } }
+            { returnDocument: "after", projection: { stats: 1 } }
         );
 
         if (!updatedUser) {
