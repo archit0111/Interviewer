@@ -21,6 +21,12 @@ export default function Dashboard() {
         return
       }
       setUser(data.user);
+      const updateStats = await fetch('/api/stats', { method: "POST" });
+      const statsData = await updateStats.json();
+      if (!updateStats.ok) {
+        console.error("Error occered in updating stats of user!", statsData.error);
+        return
+      }
     }
     fetchUserData();
   }, []);
@@ -43,7 +49,7 @@ export default function Dashboard() {
 
   return (
     <>
-      <Navbar profilePic={user?.avatarUrl}/>
+      <Navbar profilePic={user?.avatarUrl} />
       <main className="min-h-screen bg-[#F6F7FB]">
         <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
 
@@ -102,7 +108,7 @@ export default function Dashboard() {
             </div>
             <div className="rounded-2xl border border-[#E3E6F5] bg-blue-100 p-5 shadow-sm">
               <p className={"text-sm text-blue-950"}>Average Score</p>
-              <p className="mt-2 text-3xl font-semibold tracking-tight text-blue-950">{user?.stats.averageScore}</p>
+              <p className="mt-2 text-3xl font-semibold tracking-tight text-blue-950">{user?.stats.averageScore} <span className="text-base font-medium text-slate-500">/5</span></p>
             </div>
             <div className="rounded-2xl border border-[#E3E6F5] bg-blue-100 p-5 shadow-sm">
               <p className={"text-sm text-blue-950"}>Minutes practiced</p>

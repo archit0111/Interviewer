@@ -11,10 +11,10 @@ import { IEvaluation } from "@/types/interviewResult";
 import Link from "next/link";
 
 const DURATIONS = [
-    { min: 5, label: "Quick check", questions: "3 to 5 " },
-    { min: 10, label: "Warm-up", questions: "5 to 10 " },
-    { min: 15, label: "Standard", questions: "10 to 15 " },
-    { min: 30, label: "Full round", questions: "15 to 25 " },
+    { min: 5, label: "Quick check", questions: "5 to 8 " },
+    { min: 10, label: "Warm-up", questions: "10 to 15 " },
+    { min: 15, label: "Standard", questions: "15 to 20 " },
+    { min: 30, label: "Full round", questions: "25 to 30 " },
 ];
 
 
@@ -190,6 +190,12 @@ export default function Interviewroom() {
                     return
                 }
                 setOverallEvaluation(data.overallResult);
+                const updateStats = await fetch('/api/stats',{method:"POST"});
+                const statsData = await updateStats.json();
+                if (!updateStats.ok) {
+                    console.error("Error occered in updating stats of user!", statsData.error);
+                    return
+                }
             } catch (e) {
                 console.error("Error in evaluation", e);
             } finally {
@@ -210,7 +216,7 @@ export default function Interviewroom() {
     return (
         <>
             {phase !== "started" ? <Navbar /> : null}
-            <div className="mt-20 min-h-screen">
+            <div className="mt-20 lg:mx-20 min-h-screen">
                 <section className={`${phase !== "setup" ? "hidden" : "grid"} m-4 lg:m-8 p-1`}>
                     <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl mb-1 text-blue-950">Set up your interview</h1>
                     <div className="mb-10">
