@@ -24,7 +24,7 @@ export default function Navbar({profilePic=null}:NavProp){
                 <Link href={'/about'} className="hover:text-blue-800">About Us</Link>
                 <Link
                 href={'/profile'}
-                 className="w-8 h-8 rounded-full overflow-clip hover:bg-blue-200 focus:bg-blue-300 bg-gray-200 justify-center flex items-center">
+                 className="w-8 h-8 rounded-full transition-all duration-200 overflow-clip hover:bg-blue-200 focus:bg-blue-300 bg-gray-200 justify-center flex items-center">
                     {profilePic?
                     <img src={profilePic} alt="profile_pic" className="h-6 w-6 rounded-full" />
                     :<User2 size={22} className="bg-white rounded-full p-0.5 hover:text-blue-800"/>}

@@ -14,10 +14,6 @@ export default function LandingPage() {
   return (
     <>
       <Navbar />
-      {/* <div className="flex items-center gap-2 text-sm font-semibold">
-              <Link href="/login" className="rounded-xl px-4 py-2 text-slate-700 hover:bg-white/60 hover:text-blue-800">Log in</Link>
-              <Link href="/signup" className="rounded-xl bg-blue-700 px-4 py-2 text-white hover:bg-blue-800">Sign up</Link>
-            </div> */}
       <main className="min-h-screen p-4 bg-blue-50">
         <section className="w-full h-auto flex items-center justify-center mt-10">
           <div className="p-4">
@@ -36,7 +32,7 @@ export default function LandingPage() {
           </div>
         </section>
         <section className="m-5">
-          <div className="bg-blue-100 p-4 rounded-2xl">
+          <div className="bg-blue-100 p-6 hover:-translate-y-0.5 hover:shadow-lg transition duration-200 rounded-2xl">
             <h1 className="text-2xl font-bold leading-tight tracking-tight text-blue-950 lg:text-5xl">
               Your real interview should be your
               <span className="text-blue-700"> second</span> attempt.
@@ -45,8 +41,8 @@ export default function LandingPage() {
               Practice with real interview questions, answer out loud, and find out how your skills, your English and your confidence actually sound.
             </p>
             <div className="mt-8 flex flex-wrap gap-3 font-semibold text-blue-950">
-              <Link href="/auth/signup" className="hover:bg-blue-800 px-7 py-3 hover:border-2 border-2 border-blue-950 hover:border-blue-950 text-white hover:ring-3 hover:ring-blue-400/85 transition rounded-2xl bg-blue-800/85">Signup</Link>
-              <Link href="/auth/login" className="px-5 py-3 bg-white/55 rounded-2xl border-2 border-slate-400 hover:bg-white/85 hover:ring-3 transition hover:ring-slate-300">Log in</Link>
+              <Link href="/auth/signup" className="hover:scale-105 duration-300 hover:bg-blue-800 px-7 py-3 hover:border-2 border-2 border-blue-950 hover:border-blue-950 text-white hover:ring-3 hover:ring-blue-400/85 transition rounded-2xl bg-blue-800/85">Signup</Link>
+              <Link href="/auth/login" className="hover:scale-102 duration-300 px-5 py-3 bg-white/55 rounded-2xl border-2 border-slate-400 hover:bg-white/85 hover:ring-3 transition hover:ring-slate-300">Log in</Link>
             </div>
           </div>
           <p className="mt-4 pl-2 text-sm text-slate-500">Sessions from 5 to 30 minutes · Diffrent skills · Feedback on every answer</p>
@@ -55,7 +51,7 @@ export default function LandingPage() {
           <h2 className="text-2xl ms:text-3xl font-bold text-blue-950">Three steps. Minutes of your choice. Real feedback.</h2>
           <ol className="mt-8 grid gap-4 md:grid-cols-3">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="rounded-2xl bg-white p-6 shadow-sm">
+              <li key={s.title} className="rounded-2xl hover:-translate-y-0.5 hover:shadow-lg transition duration-200 bg-white p-6 shadow-sm">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100 font-bold text-blue-800">{i + 1}</span>
                 <h3 className="mt-4 text-lg font-semibold text-blue-950">{s.title}</h3>
                 <p className="mt-1 text-slate-600">{s.text}</p>
@@ -65,7 +61,7 @@ export default function LandingPage() {
         </section>
 
         <section className="m-5 justify-center items-center flex mt-10">
-          <Link href={'/dashboard'} className="p-3 bg-amber-400 rounded-2xl px-7 border-2 transition border-amber-500 hover:ring-2 hover:ring-amber-300 hover:bg-amber-500/85">
+          <Link href={'/dashboard'} className="p-3 hover:-translate-y-0.5 hover:shadow-lg duration-200 bg-amber-400 rounded-2xl px-7 border-2 transition border-amber-500 hover:ring-2 hover:ring-amber-300 hover:bg-amber-500/85">
             <span className="font-semibold text-black/95">Appear for Interview</span>
           </Link>
         </section>
