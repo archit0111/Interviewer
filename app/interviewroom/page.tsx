@@ -307,17 +307,6 @@ export default function Interviewroom() {
                                     {currentQuestion?.question}</p>
                             </div>
 
-                            {/**transcript section */}
-
-                            <div>
-                                {!error ? <p className="min-h-24 rounded-xl border-2 bg-white/35 border-slate-300 p-4">
-                                    {transcript}
-                                    <span className="text-gray-400">{transcript || interim ? interim : "Take a deep Breath then start telling answer.."}</span>
-                                </p> :
-                                    <p className="min-h-12 text-red-500 rounded-xl border-2 bg-red-400/25 border-red-300 p-4">
-                                        {error}
-                                    </p>}
-                            </div>
                             <div className="flex gap-[5%] items-center sm:gap-[50%] justify-center py-4 mt-5">
                                 <div>
                                     <button
