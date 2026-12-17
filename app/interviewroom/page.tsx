@@ -215,6 +215,7 @@ export default function Interviewroom() {
 
     return (
         <>
+        <div className="bg-[#F6F7FB]">
             {phase !== "started" ? <Navbar /> : null}
             <div className="mt-20 lg:mx-20 min-h-screen">
                 <section className={`${phase !== "setup" ? "hidden" : "grid"} m-4 lg:m-8 p-1`}>
@@ -423,6 +424,7 @@ export default function Interviewroom() {
             {phase === 'done' ?
                 <Footer />
                 : null}
+                </div>
         </>
     )
 }

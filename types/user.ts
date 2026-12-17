@@ -7,12 +7,12 @@ export interface IUser {
   role: 'user' | 'admin';
   stats: {
     sessionsCompleted: number;
-    totalMinutes: number;
     averageScore: number;
+    avgEnglishScore: number;
+    avgConfidence: number;
     currentStreak: number;
     longestStreak: number;
-    lastPracticeDate?: Date;
-  };
+  }
   createdAt?: string | Date;
   updatedAt?: string | Date;
 }
