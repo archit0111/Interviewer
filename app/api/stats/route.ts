@@ -54,10 +54,10 @@ export async function POST() {
             { email: cleanEmail },
             {
                 $set: {
-                    "sessionsCompleted": stats.totalInterviews,
-                    "averageScore": stats.avgOverallScore,
-                    "avgEnglishScore": stats.avgEnglishScore,
-                    "avgConfidence":stats.avgConfidence
+                    "stats.sessionsCompleted": stats.totalInterviews,
+                    "stats.averageScore": stats.avgOverallScore,
+                    "stats.avgEnglishScore": stats.avgEnglishScore,
+                    "stats.avgConfidence": stats.avgConfidence
                 },
             },
             { returnDocument: "after", projection: { stats: 1 } }
@@ -67,7 +67,7 @@ export async function POST() {
             return NextResponse.json({ error: "User not found" }, { status: 404 });
         }
 
-        return NextResponse.json({ success: true }, { status: 200 })
+        return NextResponse.json({ success: true, user: updatedUser }, { status: 200 })
 
     } catch (e) {
         console.error("GET /api/stats error:", e);
