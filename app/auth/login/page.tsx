@@ -162,7 +162,7 @@ export default function Login() {
         <Suspense fallback={
             <div className="h-max w-full bg-blue-100 rounded-2xl p-4 mt-5">
                 <div className="min-h-24 flex justify-center items-center gap-2 rounded-xl border-2 bg-white/65 border-slate-300 p-4">
-                    <div className="rounded-full border-4 border-blue-950 border-t-transparent animate-spin w-6 h-6"></div>Evaluating Results...
+                    <div className="rounded-full border-4 border-blue-950 border-t-transparent animate-spin w-6 h-6"></div>Loading...
                 </div>
             </div>
         }>

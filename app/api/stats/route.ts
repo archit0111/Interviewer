@@ -54,8 +54,10 @@ export async function POST() {
             { email: cleanEmail },
             {
                 $set: {
-                    "stats.sessionsCompleted": stats.totalInterviews,
-                    "stats.averageScore": stats.avgOverallScore
+                    "sessionsCompleted": stats.totalInterviews,
+                    "averageScore": stats.avgOverallScore,
+                    "avgEnglishScore": stats.avgEnglishScore,
+                    "avgConfidence":stats.avgConfidence
                 },
             },
             { returnDocument: "after", projection: { stats: 1 } }

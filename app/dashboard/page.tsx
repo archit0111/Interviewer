@@ -5,11 +5,13 @@ import Link from "next/link";
 import Footer from "@/components/footer/page";
 import Navbar from "@/components/navbar/page";
 import { IUser } from "@/types/user";
+import { useRouter } from "next/navigation";
 
 
 export default function Dashboard() {
   const [greeting, setGreeting] = useState("Hi");
   const [user, setUser] = useState<IUser>();
+  const router = useRouter();
 
 
   useEffect(() => {
@@ -17,6 +19,7 @@ export default function Dashboard() {
       const res = await fetch("/api/dashboard");
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
+        router.replace("/auth/login");
         console.error("Error occered in fetching user data:", res.status, data.error);
         return
       }
@@ -79,9 +82,9 @@ export default function Dashboard() {
           <section className="rounded-3xl hover:-translate-y-0.5 hover:shadow-lg transition duration-200 bg-blue-100 p-6 sm:p-8">
             <div className="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
               <div className="max-w-xl">
-                {/* <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm">
-                  <span aria-hidden>🔥</span> {USER.streak}-day streak. Keep it going today
-                </span> */}
+                <span className="inline-flex text-blue-950 items-center gap-2 rounded-full bg-white/45 px-3 py-1 text-sm">
+                  <span aria-hidden>🔥</span> {user?.stats.currentStreak}-day streak. {user?.stats.currentStreak===0?"Lets make it from now!":"Keep it going today"}
+                </span>
                 <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl text-blue-950">
                   {greeting}, {user?.name}. Confidence is a skill. Practice it.
                 </h1>
@@ -100,19 +103,19 @@ export default function Dashboard() {
           <section className="grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Your stats">
             <div className="rounded-2xl hover:-translate-y-0.5 hover:shadow-lg transition duration-200 border border-[#E3E6F5] bg-blue-100 p-5 shadow-sm ">
               <p className={"text-sm text-blue-950"}>Longest Streak</p>
-              <p className="mt-2 text-3xl font-semibold tracking-tight text-blue-950">{user?.stats.longestStreak}</p>
+              <p className="mt-2 text-3xl font-semibold tracking-tight text-blue-950">{user?.stats.longestStreak ?? 0}</p>
             </div>
             <div className="rounded-2xl hover:-translate-y-0.5 hover:shadow-lg transition duration-200 border border-[#E3E6F5] bg-blue-100 p-5 shadow-sm ">
               <p className={"text-sm text-blue-950"}>Session Completed</p>
-              <p className="mt-2 text-3xl font-semibold tracking-tight text-blue-950">{user?.stats.sessionsCompleted}</p>
+              <p className="mt-2 text-3xl font-semibold tracking-tight text-blue-950">{user?.stats.sessionsCompleted ?? 0}</p>
             </div>
             <div className="rounded-2xl hover:-translate-y-0.5 hover:shadow-lg transition duration-200 border border-[#E3E6F5] bg-blue-100 p-5 shadow-sm">
               <p className={"text-sm text-blue-950"}>Average Score</p>
-              <p className="mt-2 text-3xl font-semibold tracking-tight text-blue-950">{user?.stats.averageScore} <span className="text-base font-medium text-slate-500">/5</span></p>
+              <p className="mt-2 text-3xl font-semibold tracking-tight text-blue-950">{user?.stats.averageScore ?? 0} <span className="text-base font-medium text-slate-500">/5</span></p>
             </div>
             <div className="rounded-2xl hover:-translate-y-0.5 hover:shadow-lg transition duration-200 border border-[#E3E6F5] bg-blue-100 p-5 shadow-sm">
-              <p className={"text-sm text-blue-950"}>Minutes practiced</p>
-              <p className="mt-2 text-3xl font-semibold tracking-tight text-blue-950">{user?.stats.totalMinutes}</p>
+              <p className={"text-sm text-blue-950"}>English Score</p>
+              <p className="mt-2 text-3xl font-semibold tracking-tight text-blue-950">{user?.stats.avgEnglishScore ?? 0}</p>
             </div>
           </section>
 

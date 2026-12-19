@@ -9,7 +9,8 @@ export default function Navbar({profilePic=null}:NavProp){
 
     return(
         <>
-        <div className="max-w-350 mx-5 sm:mx-10 lg:mx-30 items-center flex justify-between m-1 bg-blue-200/50 rounded-2xl p-1">
+        <div className="bg-[#F6F7FB] pt-4">
+        <div className="max-w-350 mx-5 sm:mx-10 lg:mx-30 items-center flex justify-between m-1 mb-0 bg-blue-200/50 rounded-2xl p-1">
             <div className="flex justify-between items-center">
                 <div>
                     <img src="/oratoai-logo.png" alt="oratoai-logo"
@@ -30,6 +31,7 @@ export default function Navbar({profilePic=null}:NavProp){
                     :<User2 size={22} className="bg-white rounded-full p-0.5 hover:text-blue-800"/>}
                 </Link>
             </div>
+        </div>
         </div>
         </>
     )

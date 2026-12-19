@@ -215,6 +215,7 @@ export default function Interviewroom() {
 
     return (
         <>
+        <div className="bg-[#F6F7FB]">
             {phase !== "started" ? <Navbar /> : null}
             <div className="mt-20 lg:mx-20 min-h-screen">
                 <section className={`${phase !== "setup" ? "hidden" : "grid"} m-4 lg:m-8 p-1`}>
@@ -307,17 +308,6 @@ export default function Interviewroom() {
                                     {currentQuestion?.question}</p>
                             </div>
 
-                            {/**transcript section */}
-
-                            <div>
-                                {!error ? <p className="min-h-24 rounded-xl border-2 bg-white/35 border-slate-300 p-4">
-                                    {transcript}
-                                    <span className="text-gray-400">{transcript || interim ? interim : "Take a deep Breath then start telling answer.."}</span>
-                                </p> :
-                                    <p className="min-h-12 text-red-500 rounded-xl border-2 bg-red-400/25 border-red-300 p-4">
-                                        {error}
-                                    </p>}
-                            </div>
                             <div className="flex gap-[5%] items-center sm:gap-[50%] justify-center py-4 mt-5">
                                 <div>
                                     <button
@@ -434,6 +424,7 @@ export default function Interviewroom() {
             {phase === 'done' ?
                 <Footer />
                 : null}
+                </div>
         </>
     )
 }
