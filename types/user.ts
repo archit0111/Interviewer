@@ -5,6 +5,7 @@ export interface IUser {
   authProvider: 'local' | 'google';
   avatarUrl?: string;
   role: 'user' | 'admin';
+  lastPracticeDate: string;
   stats: {
     sessionsCompleted: number;
     averageScore: number;

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { GoogleGenAI } from "@google/genai";
 import { getCurrentUser } from "@/lib/session";
 import Interview from "@/model/interview";
+import { applyPracticeStreak } from "@/lib/streak";
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
@@ -130,13 +131,15 @@ export async function POST(req: NextRequest) {
 
         // console.log(overallResult);
         const resultwithUser = {
-            userId:sessionUser.userId,
+            userId: sessionUser.userId,
             ...overallResult
         }
 
         await Interview.create(resultwithUser);
 
-        return NextResponse.json({ overallResult },{status:200});
+        await applyPracticeStreak(sessionUser.userId);
+
+        return NextResponse.json({ overallResult }, { status: 200 });
 
     } catch (e) {
         console.error("POST /api/interview/evaluate error:", e);

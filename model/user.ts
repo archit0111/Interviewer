@@ -7,13 +7,14 @@ const userSchema = new mongoose.Schema({
   authProvider: { type: String, enum: ["local", "google"], default: "local" },
   avatarUrl: String,
   role: { type: String, enum: ["user", "admin"], default: "user" },
+  lastPracticeDate: { type: String, default: null },
   stats: {
     sessionsCompleted: { type: Number, default: 0 },
     averageScore: { type: Number, default: 0 },
     avgEnglishScore: { type: Number, default: 0 },
     avgConfidence: { type: Number, default: 0 },
     currentStreak: { type: Number, default: 0 },
-    longestStreak: { type: Number, default: 0 },
+    longestStreak: { type: Number, default: 0 }
   }
 }, { timestamps: true });
 
