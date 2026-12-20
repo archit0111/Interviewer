@@ -1,7 +1,7 @@
 "use client"
 import Link from "next/link";
-import Navbar from "@/components/navbar/page";
-import Footer from "@/components/footer/page";
+import Navbar from "@/components/Navbar/page";
+import Footer from "@/components/Footer/page";
 import { useEffect, useState } from "react";
 import { IUser } from "@/types/user";
 import { useRouter } from "next/navigation";
