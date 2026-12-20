@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import { IResult } from "@/types/results";
 import { IEvaluation } from "@/types/interviewResult";
 import Link from "next/link";
+import TypedText from "@/components/TypedText/page";
 
 const DURATIONS = [
     { min: 5, label: "Quick check", questions: "5 to 8 " },
@@ -305,7 +306,8 @@ export default function Interviewroom() {
                                     <span className="pr-1 font-semibold">
                                         Q{quesCount + 1}.
                                     </span>
-                                    {currentQuestion?.question}</p>
+                                    <TypedText text={currentQuestion?.question ?? ''}/>
+                                    </p>
                             </div>
 
                             <div className="flex gap-[5%] items-center sm:gap-[50%] justify-center py-4 mt-5">
@@ -335,10 +337,6 @@ export default function Interviewroom() {
                                         </button>}
                                 </div>
                             </div>
-                            {/* <div className="flex justify-end gap-1 text-sm px-2 font-semibold text-slate-500">
-                                <p>Time on this question:</p>
-                                <div>{currentQuestion?.expectedSeconds}<span className="pl-0.5">sec</span></div>
-                            </div> */}
                         </div>
                         <div>
                         </div>

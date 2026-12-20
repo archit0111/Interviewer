@@ -7,6 +7,12 @@ const STEPS = [
   { title: "Answer out loud", text: "Questions appear one at a time, just like a real interviewer. You simply speak." },
   { title: "Get scored", text: "See your skill score, English level, confidence and tone for every answer." },
 ];
+const MEASURES = [
+  { title: "Skill score", text: "How well your answer shows what you know." },
+  { title: "English level", text: "How clear and natural your spoken English sounds." },
+  { title: "Confidence", text: "How steady and sure you come across." },
+  { title: "Tone", text: "How your answer lands with the person listening." },
+];
 
 
 export default function LandingPage() {
@@ -14,7 +20,7 @@ export default function LandingPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen p-4 bg-blue-50">
+      <main className="min-h-screen lg:px-20 p-4 bg-[#F6F7FB]">
         <section className="w-full h-auto flex items-center justify-center mt-10">
           <div className="p-4">
             <div>
@@ -31,7 +37,7 @@ export default function LandingPage() {
             </div>
           </div>
         </section>
-        <section className="m-5">
+        <section className="m-5 mb-15">
           <div className="bg-blue-100 p-6 hover:-translate-y-0.5 hover:shadow-lg transition duration-200 rounded-2xl">
             <h1 className="text-2xl font-bold leading-tight tracking-tight text-blue-950 lg:text-5xl">
               Your real interview should be your
@@ -58,6 +64,25 @@ export default function LandingPage() {
               </li>
             ))}
           </ol>
+        </section>
+
+        <section className="m-5 mt-20">
+          <div className="rounded-2xl bg-white p-6 lg:p-10 shadow-sm">
+            <h2 className="text-2xl lg:text-3xl font-bold text-blue-950">
+              What we listen for
+            </h2>
+            <p className="mt-2 max-w-2xl text-slate-600">
+              A good interview answer is more than correct facts. We look at four things in every answer you give.
+            </p>
+            <dl className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+              {MEASURES.map((m) => (
+                <div key={m.title} className="border-l-4 border-orange-400 pl-4">
+                  <dt className="font-semibold text-blue-950">{m.title}</dt>
+                  <dd className="mt-1 text-slate-600">{m.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </section>
 
         <section className="m-5 justify-center items-center flex mt-10">
