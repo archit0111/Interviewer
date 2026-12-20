@@ -1,5 +1,5 @@
-import Navbar from "@/components/Navbar/page";
-import Footer from "@/components/Footer/page";
+import Navbar from "@/components/navbar/page";
+import Footer from "@/components/footer/page";
 import Link from "next/link";
 
 const BELIEFS = [

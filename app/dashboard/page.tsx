@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Footer from "@/components/Footer/page";
-import Navbar from "@/components/Navbar/page";
+import Footer from "@/components/footer/page";
+import Navbar from "@/components/navbar/page";
 import { IUser } from "@/types/user";
 import { useRouter } from "next/navigation";
 

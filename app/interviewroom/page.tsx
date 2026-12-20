@@ -1,6 +1,6 @@
 "use client"
-import Footer from "@/components/Footer/page";
-import Navbar from "@/components/Navbar/page";
+import Footer from "@/components/footer/page";
+import Navbar from "@/components/navbar/page";
 import { ISkill } from "@/types/skill";
 import { IQuestion } from "@/types/question";
 import { ForwardIcon, Mic } from "lucide-react";

@@ -1,6 +1,6 @@
-import Navbar from "../components/Navbar/page";
+import Navbar from "../components/navbar/page";
 import Link from "next/link";
-import Footer from "@/components/Footer/page";
+import Footer from "@/components/footer/page";
 
 const STEPS = [
   { title: "Pick skills and time", text: "Choose up to 4 skills and a session from 5 or more minutes." },
