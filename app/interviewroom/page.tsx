@@ -20,7 +20,7 @@ const DURATIONS = [
 
 
 export default function Interviewroom() {
-    const [phase, setPhase] = useState("started");
+    const [phase, setPhase] = useState("setup");
     const [skills, setSkills] = useState<ISkill[]>([]);
     const [duration, setDuration] = useState(5);
     const [quesCount, setQuesCount] = useState(-1);
@@ -289,66 +289,34 @@ export default function Interviewroom() {
                                 Time Left : <span>{formatTime(totalTimeLeft)}</span>
                             </div>
                         </div>
-                        <div className="relative overflow-hidden">
-                            <div
-                                aria-hidden="true"
-                                className="pointer-events-none z-50 select-none absolute inset-0 flex items-center justify-center opacity-8"
-                            >
-                                <img
-                                    src="/oratoai-logo.png"
-                                    alt=""
-                                    className="w-[60%] h-[60%] object-contain"
-                                />
-                            </div>
-                            <div className="bg-blue-100 px-4 mt-10 py-4 rounded-2xl">
-                                <div className="p-2 m-1 flex mb-15">
-                                    <p className="text-lg w-full">
-                                        <span className="pr-1 font-semibold">
-                                            Q{quesCount + 1}.
-                                        </span>
-                                        <TypedText text={currentQuestion?.question ?? ''} />
-                                    </p>
-                                </div>
-
-
-                            </div>
-                            <div>
-                            </div>
-                        </div>
                     </section>
 
-                    <section className="bg-blue-100 m-6 p-4 rounded-2xl">
-                        <div className="place-items-center justify-center">
+                    <section className={` ${phase !== "started" ? "hidden" : "grid"} bg-blue-100 m-6 p-4 rounded-2xl`}>
+                        <div className="place-items-center my-4 justify-center">
                             <div>
-                                <svg viewBox="0 0 64 64" className="h-20 w-20" aria-hidden="true">
-                  <circle cx="32" cy="24" r="12" fill="#1e3a8a" />
-                  <path d="M10 60c2-14 12-20 22-20s20 6 22 20z" fill="#1e3a8a" />
-                </svg>
                                 <img src="/oratoai-logo.png" alt="oratoai-logo"
-                                    className={`w-24 h-24 lg:w-14 lg:h-14`} />
-                            </div>
-                            <div className="mb-2">
-                                asking...
+                                    className={`w-24 h-24 lg:w-54 lg:h-54`} />
                             </div>
                         </div>
                         <div className="p-2 m-1 mt-4 flex mb-15">
-                            <p className="text-lg text-slate-600">
+                            <p className="text-lg text-slate-700">
                                 <span className="pr-1 font-semibold ">
                                     Q{quesCount + 1}.
                                 </span>
                                 <TypedText text={currentQuestion?.question ?? ''} />
                             </p>
                         </div>
-                        <div className="place-items-center">
+                        <div className="place-items-center relative isolate justify-center flex">
                             <button
                                 onClick={listening ? () => saveAns() : start}
-                                className={`${listening ? "shadow-lg animate-puls" : ""} justify-center place-items-center w-[60%] py-8 hover:shadow-lg transition decoration-200 hover: shadow-blue-950/50 gap-1 px-3 lg:px-5 lg:p-4 text-blue-950/95 bg-white/95 border-2 border-blue-950/75 hover:border-2 hover:border-blue-950 rounded-xl p-2`}>
-                                <div className={`${listening ? "ring-4 ring-blue-100 animate-blink " : ""} p-5 rounded-full bg-blue-100/65`}>
-                                    <Mic size={20} className={listening ? "text-blue-950 animate-pulse" : ""} />
+                                className={`${listening ? "shadow-lg" : ""} bg-white relative hover:shadow-xl  rounded-full p-5 lg:p-6`}>
+                                <div className={`${listening ? "" : ""} p-4 rounded-full`}>
+                                    <Mic size={22} className={listening ? "text-blue-950 animate-pulse" : ""} />
                                 </div>
-                                <span className="lg:text-lg text-sm font-semibold">{listening ? "Listening..." : "Start telling answer"}</span>
+                                <span className={`absolute pointer-events-none -z-10 inset-3 ${listening ? "animate-ping" : ""} rounded-full bg-green-300 `} />
                             </button>
                         </div>
+                        <span className="lg:text-lg justify-self-center flex text-sm font-semibold">{listening ? "Listening..." : "Tap to answer"}</span>
                         <div className="flex gap-[5%] items-center sm:gap-[50%] justify-center py-4 mt-5">
                             <div>
                                 {quesCount + 1 !== questions?.length ?
@@ -362,6 +330,7 @@ export default function Interviewroom() {
                                     </button>
                                     :
                                     <button
+                                        disabled={interim ? true : false}
                                         onClick={handleSubmit}
                                         className="flex items-center py-3 transition gap-1 px-3 text-white hover:shadow-lg lg:px-5 lg:p-4 bg-blue-800 border-2 border-blue-800 hover:border-2 hover:border-blue-950 hover:shadow-blue-950 rounded-xl  p-2">
                                         <span className="lg:text-lg text-sm font-semibold">Submit</span>
