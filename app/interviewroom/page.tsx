@@ -3,13 +3,14 @@ import Footer from "@/components/footer/page";
 import Navbar from "@/components/navbar/page";
 import { ISkill } from "@/types/skill";
 import { IQuestion } from "@/types/question";
-import { ForwardIcon, Mic } from "lucide-react";
+import { ForwardIcon, Mic, Repeat, RotateCcw, Speech, Volume1 } from "lucide-react";
 import { useSpeechToText } from "@/hooks/useSpeechToText";
 import { useEffect, useState } from "react";
 import { IResult } from "@/types/results";
 import { IEvaluation } from "@/types/interviewResult";
 import Link from "next/link";
 import TypedText from "@/components/TypedText/page";
+import { useSpeak } from "@/hooks/useSpeak";
 
 const DURATIONS = [
     { min: 5, label: "Quick check", questions: "5 to 8 " },
@@ -35,6 +36,7 @@ export default function Interviewroom() {
     const [evaluating, setEvaluating] = useState(false);
     const [allEvaluated, setAllEvaluated] = useState(false);
     const [overallEvaluation, setOverallEvaluation] = useState<IEvaluation>();
+    const { speak, speaking } = useSpeak(currentQuestion?.question);
 
 
     //for fetching skills
@@ -133,6 +135,7 @@ export default function Interviewroom() {
                 return
             } else {
                 setCurrentQuestion(questions[quesCount]);
+                speak(currentQuestion?.question);
             }
 
             if (!questions || quesCount === 0 || !transcript) return;
@@ -180,6 +183,7 @@ export default function Interviewroom() {
         }
         const evaluateInterview = async () => {
             try {
+                setCurrentQuestion((prev)=>prev?{ ...prev, question:"" }:undefined);
                 const res = await fetch('/api/interview/evaluateInterview', {
                     "method": "POST",
                     headers: { 'Content-Type': 'application/json' },
@@ -308,8 +312,9 @@ export default function Interviewroom() {
                         </div>
                         <div className="place-items-center relative isolate justify-center flex">
                             <button
+                                disabled={speaking}
                                 onClick={listening ? () => saveAns() : start}
-                                className={`${listening ? "shadow-lg" : ""} bg-white relative hover:shadow-xl  rounded-full p-5 lg:p-6`}>
+                                className={`${listening ? "shadow-lg" : ""} disabled:cursor-not-allowed bg-white relative hover:shadow-xl  rounded-full p-5 lg:p-6`}>
                                 <div className={`${listening ? "" : ""} p-4 rounded-full`}>
                                     <Mic size={22} className={listening ? "text-blue-950 animate-pulse" : ""} />
                                 </div>
@@ -318,6 +323,23 @@ export default function Interviewroom() {
                         </div>
                         <span className="lg:text-lg justify-self-center flex text-sm font-semibold">{listening ? "Listening..." : "Tap to answer"}</span>
                         <div className="flex gap-[5%] items-center sm:gap-[50%] justify-center py-4 mt-5">
+                            <div>
+                                <button
+                                onClick={()=>speak(currentQuestion?.question)}
+                                className={`disabled:opacity-85 disabled:cursor-not-allowed hidden bg-white sm:flex py-3 transition items-center gap-1 px-3  hover:shadow-lg lg:px-5 lg:p-4 border-2 border-blue-800/85 hover:border-blue-950 hover:shadow-blue-950 rounded-xl  p-2`}
+                                disabled={speaking || listening}>
+                                Repeat question
+                                <Speech 
+                                size={20}/>
+                                </button>
+                                <button
+                                onClick={()=>speak(currentQuestion?.question)}
+                                className={`disabled:opacity-85 disabled:cursor-not-allowed bg-white flex py-3 transition items-center gap-1 px-5 sm:hidden  hover:shadow-lg lg:px-5 lg:p-4 border-2 border-blue-800/85 hover:border-blue-950 hover:shadow-blue-950 rounded-xl  p-2`}
+                                disabled={speaking || listening}>
+                                <Speech 
+                                size={20}/>
+                                </button>
+                            </div>
                             <div>
                                 {quesCount + 1 !== questions?.length ?
 
