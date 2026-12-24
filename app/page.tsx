@@ -20,7 +20,7 @@ export default function LandingPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen lg:px-20 p-4 bg-[#F6F7FB]">
+      <main className="min-h-screen lg:px-20 p-4 dark:bg-black  bg-[#F6F7FB]">
         <section className="w-full h-auto flex items-center justify-center mt-10">
           <div className="p-4">
             <div>
@@ -29,7 +29,7 @@ export default function LandingPage() {
                   className="w-24 h-24 lg:w-28 lg:h-28" />
               </div>
               <div className="mb-1 place-self-center">
-                <p className="text-2xl font-bold lg:3xl text-blue-950">orato<span className="text-orange-500">ai</span></p>
+                <p className="text-2xl font-bold lg:3xl dark:text-blue-100 text-blue-950">orato<span className="text-orange-500">ai</span></p>
               </div>
               <div className="place-self-center mt-[-6] text-slate-400 text-sm font-semibold">
                 Speak it. Score it. Own it.
@@ -38,12 +38,12 @@ export default function LandingPage() {
           </div>
         </section>
         <section className="m-5 mb-15">
-          <div className="bg-blue-100 p-6 hover:-translate-y-0.5 hover:shadow-lg transition duration-200 rounded-2xl">
-            <h1 className="text-2xl font-bold leading-tight tracking-tight text-blue-950 lg:text-5xl">
+          <div className="bg-blue-100 dark:bg-slate-500/50 p-6 hover:-translate-y-0.5 hover:shadow-lg dark:hover:shadow-lg dark:hover:shadow-white/35 transition duration-200 rounded-2xl">
+            <h1 className="text-2xl dark:text-slate-200 font-bold leading-tight tracking-tight text-blue-950 lg:text-5xl">
               Your real interview should be your
-              <span className="text-blue-700"> second</span> attempt.
+              <span className="text-blue-700 dark:text-orange-500"> second</span> attempt.
             </h1>
-            <p className="lg:mt-5 mt-2 max-w-4xl text-sm lg:text-lg text-slate-600">
+            <p className="lg:mt-5 mt-2 max-w-4xl dark:text-slate-400 text-sm lg:text-lg text-slate-600">
               Practice with real interview questions, answer out loud, and find out how your skills, your English and your confidence actually sound.
             </p>
             <div className="mt-8 flex flex-wrap gap-3 font-semibold text-blue-950">
@@ -51,34 +51,34 @@ export default function LandingPage() {
               <Link href="/auth/login" className="hover:scale-102 duration-300 px-5 py-3 bg-white/55 rounded-2xl border-2 border-slate-400 hover:bg-white/85 hover:ring-3 transition hover:ring-slate-300">Log in</Link>
             </div>
           </div>
-          <p className="mt-4 pl-2 text-sm text-slate-500">Sessions from 5 to 30 minutes · Diffrent skills · Feedback on every answer</p>
+          <p className="mt-4 pl-2 text-sm text-slate-500 dark:text-slate-500">Sessions from 5 to 30 minutes · Diffrent skills · Feedback on every answer</p>
         </section>
         <section className="m-5 mt-10">
-          <h2 className="text-2xl ms:text-3xl font-bold text-blue-950">Three steps. Minutes of your choice. Real feedback.</h2>
+          <h2 className="text-2xl ms:text-3xl dark:text-slate-200 font-bold text-blue-950">Three steps. Minutes of your choice. Real feedback.</h2>
           <ol className="mt-8 grid gap-4 md:grid-cols-3">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="rounded-2xl hover:-translate-y-0.5 hover:shadow-lg transition duration-200 bg-white p-6 shadow-sm">
+              <li key={s.title} className="rounded-2xl dark:bg-slate-500/50 hover:-translate-y-0.5 hover:shadow-lg dark:hover:shadow-white/35 transition duration-200 bg-white p-6 shadow-sm">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100 font-bold text-blue-800">{i + 1}</span>
-                <h3 className="mt-4 text-lg font-semibold text-blue-950">{s.title}</h3>
-                <p className="mt-1 text-slate-600">{s.text}</p>
+                <h3 className="mt-4 text-lg font-semibold dark:text-slate-200 text-blue-950">{s.title}</h3>
+                <p className="mt-1 text-slate-600 dark:text-slate-400">{s.text}</p>
               </li>
             ))}
           </ol>
         </section>
 
         <section className="m-5 mt-20">
-          <div className="rounded-2xl bg-white p-6 lg:p-10 shadow-sm">
-            <h2 className="text-2xl lg:text-3xl font-bold text-blue-950">
+          <div className="rounded-2xl dark:bg-slate-500/50 bg-white p-6 lg:p-10 shadow-sm">
+            <h2 className="text-2xl lg:text-3xl dark:text-slate-200 font-bold text-blue-950">
               What we listen for
             </h2>
-            <p className="mt-2 max-w-2xl text-slate-600">
+            <p className="mt-2 max-w-2xl dark:text-slate-400 text-slate-600">
               A good interview answer is more than correct facts. We look at four things in every answer you give.
             </p>
             <dl className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
               {MEASURES.map((m) => (
                 <div key={m.title} className="border-l-4 border-orange-400 pl-4">
-                  <dt className="font-semibold text-blue-950">{m.title}</dt>
-                  <dd className="mt-1 text-slate-600">{m.text}</dd>
+                  <dt className="font-semibold dark:text-slate-200 text-blue-950">{m.title}</dt>
+                  <dd className="mt-1 dark:text-slate-400 text-slate-600">{m.text}</dd>
                 </div>
               ))}
             </dl>

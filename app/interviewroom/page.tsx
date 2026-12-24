@@ -3,7 +3,7 @@ import Footer from "@/components/footer/page";
 import Navbar from "@/components/navbar/page";
 import { ISkill } from "@/types/skill";
 import { IQuestion } from "@/types/question";
-import { ForwardIcon, Mic, Repeat, RotateCcw, Speech, Volume1 } from "lucide-react";
+import { ForwardIcon, Mic, Speech} from "lucide-react";
 import { useSpeechToText } from "@/hooks/useSpeechToText";
 import { useEffect, useState } from "react";
 import { IResult } from "@/types/results";
@@ -11,6 +11,7 @@ import { IEvaluation } from "@/types/interviewResult";
 import Link from "next/link";
 import TypedText from "@/components/TypedText/page";
 import { useSpeak } from "@/hooks/useSpeak";
+import { SpeakingLogo } from "@/components/logo/page";
 
 const DURATIONS = [
     { min: 5, label: "Quick check", questions: "5 to 8 " },
@@ -298,8 +299,9 @@ export default function Interviewroom() {
                     <section className={` ${phase !== "started" ? "hidden" : "grid"} bg-blue-100 m-6 p-4 rounded-2xl`}>
                         <div className="place-items-center my-4 justify-center">
                             <div>
-                                <img src="/oratoai-logo.png" alt="oratoai-logo"
-                                    className={`w-24 h-24 lg:w-54 lg:h-54`} />
+                                <SpeakingLogo speaking={speaking}/>
+                                {/* <img src="/oratoai-logo.png" alt="oratoai-logo"
+                                    className={`w-24 h-24 lg:w-54 lg:h-54`} /> */}
                             </div>
                         </div>
                         <div className="p-2 m-1 mt-4 flex mb-15">
@@ -314,7 +316,7 @@ export default function Interviewroom() {
                             <button
                                 disabled={speaking}
                                 onClick={listening ? () => saveAns() : start}
-                                className={`${listening ? "shadow-lg" : ""} disabled:cursor-not-allowed bg-white relative hover:shadow-xl  rounded-full p-5 lg:p-6`}>
+                                className={`${listening ? "shadow-lg" : ""} disabled:cursor-not-allowed transition bg-white relative hover:shadow-xl  rounded-full p-5 lg:p-6`}>
                                 <div className={`${listening ? "" : ""} p-4 rounded-full`}>
                                     <Mic size={22} className={listening ? "text-blue-950 animate-pulse" : ""} />
                                 </div>
@@ -326,10 +328,11 @@ export default function Interviewroom() {
                             <div>
                                 <button
                                 onClick={()=>speak(currentQuestion?.question)}
-                                className={`disabled:opacity-85 disabled:cursor-not-allowed hidden bg-white sm:flex py-3 transition items-center gap-1 px-3  hover:shadow-lg lg:px-5 lg:p-4 border-2 border-blue-800/85 hover:border-blue-950 hover:shadow-blue-950 rounded-xl  p-2`}
+                                className={`disabled:opacity-85 text-blue-950 disabled:cursor-not-allowed hidden bg-white sm:flex py-3 transition items-center gap-1 px-3  hover:shadow-lg lg:px-5 lg:p-4 border-2 border-blue-800/85 hover:border-blue-950 hover:shadow-blue-950 rounded-xl  p-2`}
                                 disabled={speaking || listening}>
                                 Repeat question
                                 <Speech 
+                                className="text-blue-950 "
                                 size={20}/>
                                 </button>
                                 <button
