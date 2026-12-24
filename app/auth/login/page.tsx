@@ -59,19 +59,19 @@ function LoginForm() {
 
     return (
         <>
-            <main className="min-h-screen bg-blue-50 flex items-center p-4">
+            <main className="min-h-screen  dark:bg-black bg-blue-50 flex items-center p-4">
                 <section className="p-5 w-full lg:max-w-[60%] lg:ml-[20%]  flex-col space-y-5">
                     <div className="flex-col w-full place-items-center gap-1 mb-8">
                         <img src="/oratoai-logo.png" alt="oratoai logo" className="h-9 w-9" />
                         <div>
-                            <p className="text-lg font-bold leading-none text-blue-950">
+                            <p className="text-lg dark:text-slate-200 font-bold leading-none text-blue-950">
                                 orato<span className="text-orange-500">ai</span>
                             </p>
                         </div>
                     </div>
                     <div>
-                        <h1 className="text-2xl text-blue-950 font-bold sm:text-4xl">Login</h1>
-                        <p className="mt-1 text-slate-600">Welcome back! Enter your details to continue.</p>
+                        <h1 className="text-2xl text-blue-950 dark:text-slate-200 font-bold sm:text-4xl">Login</h1>
+                        <p className="mt-1 text-slate-600 dark:text-slate-400">Welcome back! Enter your details to continue.</p>
                     </div>
                     <form onSubmit={(e) => handelSubmit(e)} className="space-y-5">
 
@@ -87,13 +87,13 @@ function LoginForm() {
                         )}
 
                         <div>
-                            <label htmlFor="email" className="text-sm font-semibold text-blue-950">Email</label>
+                            <label htmlFor="email" className=" dark:text-slate-200 text-sm font-semibold text-blue-950">Email</label>
                             <input id="email" type="email" autoComplete="email" inputMode="email" placeholder="you@example.com"
                                 value={email} onChange={(e) => setEmail(e.target.value)}
                                 className="w-full rounded-xl border border-blue-200 bg-white px-4 py-3 text-blue-950 outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20" />
                         </div>
                         <div className="relative">
-                            <label htmlFor="password" className="text-sm font-semibold text-blue-950">Password</label>
+                            <label htmlFor="password" className=" dark:text-slate-200 text-sm font-semibold text-blue-950">Password</label>
                             <input id="password" type={showPassword ? "text" : "password"} placeholder="Enter your password"
                                 value={password} onChange={(e) => setPassword(e.target.value)}
                                 className="w-full rounded-xl border border-blue-200 bg-white px-4 py-3 text-blue-950 outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20" />
@@ -102,7 +102,7 @@ function LoginForm() {
                                 {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                             </button>
                             <Link href="/forgot-password"
-                                className="text-sm font-medium flex justify-self-end mt-1 mr-2 text-blue-700 hover:text-blue-900 hover:underline">
+                                className="text-sm font-medium flex justify-self-end mt-1 mr-2 text-blue-700 dark:hover:text-slate-400 hover:text-blue-900 hover:underline">
                                 Forgot password?
                             </Link>
                         </div>
@@ -118,16 +118,17 @@ function LoginForm() {
                                     : "Login"}
                             </button>
 
-                            <p className="flex justify-center items-center p-2 mt-2 text-slate-500 text-sm gap-1">
+                            <p className="flex dark:text-slate-200 justify-center items-center p-2 mt-2 text-slate-500 text-sm gap-1">
                                 <span>New to oratoai?</span>
                                 <Link href="/auth/signup"
-                                    className="text-sm text-blue-700 hover:text-blue-900 hover:underline">
+                                    className="text-sm dark:hover:text-slate-400 text-blue-700 hover:text-blue-900 hover:underline">
                                     Create an account
                                 </Link>
                             </p>
                         </div>
                     </form>
-                    <a href={'/api/auth/google'}
+                    <div className="relative">
+                        <a href={'/api/auth/google'}
                         className="text-blue-950/85 flex items-center gap-1 justify-center w-full mt-8 font-bold bg-white px-4 py-3 rounded-2xl border-2 border-gray-500 hover:shadow-lg transition hover:shadow-gray-500 focus:ring-2 focus:ring-gray-400">
                         <span>
                             <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
@@ -151,6 +152,8 @@ function LoginForm() {
                         </span>
                         <span>Continue with Google</span>
                     </a>
+                    <span className="absolute px-2 font-semibold text-sm bg-green-300/90 border -top-3 right-10 border-green-900 rounded-2xl text-green-900">Recommended</span>
+                    </div>
                 </section>
             </main>
         </>

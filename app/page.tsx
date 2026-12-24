@@ -38,7 +38,7 @@ export default function LandingPage() {
           </div>
         </section>
         <section className="m-5 mb-15">
-          <div className="bg-blue-100 dark:bg-slate-500/50 p-6 hover:-translate-y-0.5 hover:shadow-lg dark:hover:shadow-lg dark:hover:shadow-white/35 transition duration-200 rounded-2xl">
+          <div className="bg-blue-100 dark:bg-slate-800/85 p-6 hover:-translate-y-0.5 hover:shadow-lg dark:hover:shadow-lg dark:hover:shadow-white/35 transition duration-200 rounded-2xl">
             <h1 className="text-2xl dark:text-slate-200 font-bold leading-tight tracking-tight text-blue-950 lg:text-5xl">
               Your real interview should be your
               <span className="text-blue-700 dark:text-orange-500"> second</span> attempt.
@@ -57,7 +57,7 @@ export default function LandingPage() {
           <h2 className="text-2xl ms:text-3xl dark:text-slate-200 font-bold text-blue-950">Three steps. Minutes of your choice. Real feedback.</h2>
           <ol className="mt-8 grid gap-4 md:grid-cols-3">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="rounded-2xl dark:bg-slate-500/50 hover:-translate-y-0.5 hover:shadow-lg dark:hover:shadow-white/35 transition duration-200 bg-white p-6 shadow-sm">
+              <li key={s.title} className="rounded-2xl dark:bg-slate-800/85 hover:-translate-y-0.5 hover:shadow-lg dark:hover:shadow-white/35 transition duration-200 bg-white p-6 shadow-sm">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100 font-bold text-blue-800">{i + 1}</span>
                 <h3 className="mt-4 text-lg font-semibold dark:text-slate-200 text-blue-950">{s.title}</h3>
                 <p className="mt-1 text-slate-600 dark:text-slate-400">{s.text}</p>
@@ -67,7 +67,7 @@ export default function LandingPage() {
         </section>
 
         <section className="m-5 mt-20">
-          <div className="rounded-2xl dark:bg-slate-500/50 bg-white p-6 lg:p-10 shadow-sm">
+          <div className="rounded-2xl dark:bg-slate-800/85 bg-white p-6 lg:p-10 shadow-sm">
             <h2 className="text-2xl lg:text-3xl dark:text-slate-200 font-bold text-blue-950">
               What we listen for
             </h2>
