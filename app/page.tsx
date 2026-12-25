@@ -20,7 +20,7 @@ export default function LandingPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen lg:px-20 p-4 dark:bg-black  bg-[#F6F7FB]">
+      <main className="min-h-screen lg:px-20 p-4 transition-colors duration-300 dark:bg-black  bg-[#F6F7FB]">
         <section className="w-full h-auto flex items-center justify-center mt-10">
           <div className="p-4">
             <div>

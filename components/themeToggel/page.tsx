@@ -45,7 +45,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={cycleTheme}
       aria-label={`Theme: ${theme}. Click to switch`}
-      className="inline-flex items-center rounded-full border border-slate-300 bg-white p-1.5 text-xs font-semibold text-blue-950 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+      className="inline-flex items-center cursor-pointer rounded-full border border-slate-300 bg-white p-1.5 text-xs font-semibold text-blue-950 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
     >
       <span>{theme === "dark" ? "🌙" : theme === "light" ? "☀️" : "🖥️"}</span>
     </button>

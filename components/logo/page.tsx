@@ -20,7 +20,7 @@ export function SpeakingLogo({ speaking, size = 160 }: { speaking: boolean; size
           <circle className="glow" cx="50" cy="50" r="40" fill="#5B7CFF"
             style={{ transformOrigin: "center", animation: "glow 1.4s ease-out infinite" }} />
         )}
-        <circle cx="50" cy="50" r="40" fill="#DBEAFE" stroke="#5B7CFF" strokeWidth="11" />
+        <circle cx="50" cy="50" r="40" stroke="#5B7CFF" strokeWidth="11" />
         {bars.map((b, i) => (
           <rect
             key={i}
