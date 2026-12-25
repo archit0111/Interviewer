@@ -3,7 +3,7 @@ import Footer from "@/components/footer/page";
 import Navbar from "@/components/navbar/page";
 import { ISkill } from "@/types/skill";
 import { IQuestion } from "@/types/question";
-import { ForwardIcon, Mic, Repeat, RotateCcw, Speech, Volume1 } from "lucide-react";
+import { ForwardIcon, Mic, Speech } from "lucide-react";
 import { useSpeechToText } from "@/hooks/useSpeechToText";
 import { useEffect, useState } from "react";
 import { IResult } from "@/types/results";
@@ -11,6 +11,7 @@ import { IEvaluation } from "@/types/interviewResult";
 import Link from "next/link";
 import TypedText from "@/components/TypedText/page";
 import { useSpeak } from "@/hooks/useSpeak";
+import { SpeakingLogo } from "@/components/logo/page";
 
 const DURATIONS = [
     { min: 5, label: "Quick check", questions: "5 to 8 " },
@@ -183,7 +184,7 @@ export default function Interviewroom() {
         }
         const evaluateInterview = async () => {
             try {
-                setCurrentQuestion((prev)=>prev?{ ...prev, question:"" }:undefined);
+                setCurrentQuestion((prev) => prev ? { ...prev, question: "" } : undefined);
                 const res = await fetch('/api/interview/evaluateInterview', {
                     "method": "POST",
                     headers: { 'Content-Type': 'application/json' },
@@ -220,37 +221,37 @@ export default function Interviewroom() {
 
     return (
         <>
-            <div className="bg-[#F6F7FB]">
+            <div className="bg-[#F6F7FB] transition-colors duration-300 dark:bg-black">
                 {phase !== "started" ? <Navbar /> : null}
                 <div className="mt-20 lg:mx-20 min-h-screen">
                     <section className={`${phase !== "setup" ? "hidden" : "grid"} m-4 lg:m-8 p-1`}>
-                        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl mb-1 text-blue-950">Set up your interview</h1>
+                        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl mb-1 dark:text-slate-200 text-blue-950">Set up your interview</h1>
                         <div className="mb-10">
-                            <p className="mb-2 font-semibold text-sm text-slate-400">1. Pick up skills and how long you want to practice. Questions come one at a time, and you answer out loud.</p>
+                            <p className="mb-2 font-semibold text-sm text-slate-400 dark:text-slate-400">1. Pick up skills and how long you want to practice. Questions come one at a time, and you answer out loud.</p>
                             {skills.length === 0 ?
-                                <div className="flex items-center justify-center w-full px-4 py-10 pt-10 sm:px-6 bg-blue-100 rounded-2xl mt-5">
+                                <div className="flex items-center justify-center w-full px-4 py-10 pt-10 sm:px-6 dark:bg-slate-500 bg-blue-100 rounded-2xl mt-5">
                                     <div className="font-bold text-blue-950 flex items-center gap-1"><div className="rounded-full border-4 border-blue-950 border-t-transparent animate-spin w-6 h-6"></div>Loading...</div>
                                 </div>
-                                : <div className="w-full max-h-fit justify-items-center px-4 py-10 sm:px-6 bg-blue-100 rounded-2xl grid grid-cols-1 sm:grid-cols-2 gap-4  lg:grid-cols-3 mt-5">
+                                : <div className="w-full max-h-fit justify-items-center px-4 py-10 sm:px-6 transition-colors duration-300 dark:bg-slate-800/85 bg-blue-100 rounded-2xl grid grid-cols-1 sm:grid-cols-2 gap-4  lg:grid-cols-3 mt-5">
                                     {skills.length === 0 ? "s" : skills.map((skill) => (
                                         <div key={skill._id}
                                             onClick={() => handleSelect(skill.slug)}
-                                            className="bg-white/85 transition duration-300 w-full items-center rounded-2xl hover:border-2 p-2 py-4 border-white focus:border-green-400 focus:border-2 border-2 justify-between shadow-blue-300 shadow-lg hover:shadow-xl max-w-80 hover:border-slate-300 sm:flex">
-                                            <p className="text-blue-950 font-semibold lg:text-2xl text-xl">
+                                            className="bg-white/85 dark:bg-slate-200/45  transition duration-300 w-full items-center rounded-2xl hover:ring-2 hover:ring-slate-200/65 p-2 py-4 border-white focus:border-green-400 border justify-between shadow-blue-300 shadow-lg/55 hover:shadow-lg max-w-80 hover:border-slate-300 sm:flex">
+                                            <p className="text-blue-950  font-semibold lg:text-2xl text-xl">
                                                 <span className="pr-1">{skill.icon}</span>{skill.label}</p>
                                             {!selected.includes(skill.slug) ? <button className="max-h-8 sm:px-2 font-semibold text-slate-400 bg-slate-200 text-sm rounded-2xl hover:bg-green-200 mx-4 transition duration-200
-                                        justify-self-center flex sm:block mt-4 sm:mt-0 py-1 px-4 w-full sm:w-auto place-content-center hover:shadow-xl/40 border-slate-200 hover:border-green-400 hover:border-2 border-2 hover:shadow-green-300">Select</button> :
-                                                <button className="max-h-8 sm:px-2 font-semibold text-slate-400 text-sm rounded-2xl bg-green-200  mx-4 justify-self-center flex sm:block mt-4 sm:mt-0 py-1 px-4 w-full sm:w-auto place-content-center hover:shadow-xl/40 border-green-400 border-2 hover:shadow-green-300">Selected</button>}
+                                        justify-self-center flex sm:block mt-4 sm:mt-0 py-1 px-4 w-full sm:w-auto place-content-center hover:shadow-xl/40 cursor-pointer border-slate-200 hover:border-green-400 hover:border-2 border-2 hover:shadow-green-300">Select</button> :
+                                                <button className="max-h-8 sm:px-2 cursor-pointer font-semibold text-slate-400 text-sm rounded-2xl bg-green-200  mx-4 justify-self-center flex sm:block mt-4 sm:mt-0 py-1 px-4 w-full sm:w-auto place-content-center hover:shadow-xl/40 border-green-400 border-2 hover:shadow-green-300">Selected</button>}
                                         </div>
                                     ))}
                                 </div>}
                         </div>
                         <div>
                             <p className="mb-2 font-semibold text-sm text-slate-400">2. Choose your time</p>
-                            <div className="bg-blue-100 px-4 py-10 rounded-2xl mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4" role="radiogroup" aria-label="Interview length">
+                            <div className="bg-blue-100 transition-colors duration-300 dark:bg-slate-800/85 px-4 py-10 rounded-2xl mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4" role="radiogroup" aria-label="Interview length">
                                 {DURATIONS.map((d) => (
                                     <button key={d.min} type="button" role="radio" onClick={() => setDuration(d.min)}
-                                        className={`rounded-2xl border p-4 text-left transition ${duration === d.min ? "border-orange-500 bg-orange-500 text-white" : `border-white bg-white hover:border-orange-500`
+                                        className={`rounded-2xl cursor-pointer border p-4 text-left transition ${duration === d.min ? "border-orange-500 bg-orange-500 text-white dark:text-slate-800" : `border-white bg-white dark:text-slate-800 hover:border-orange-500`
                                             }`}>
                                         <span className="block text-2xl font-semibold">{d.min} min</span>
                                         <span className={`${duration === d.min ? "" : "text-slate-400"} text-sm font-semibold`}>{d.questions}question</span>
@@ -261,7 +262,7 @@ export default function Interviewroom() {
                         <div className="mt-10 justify-center flex">
                             <button type="button" disabled={selected.length === 0}
                                 onClick={handleStartInterview}
-                                className="rounded-xl hover:-translate-y-0.5 hover:shadow-lg duration-300 bg-amber-400 px-8 py-3 font-semibold text-[#14173F] transition hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B5BDB] disabled:cursor-not-allowed disabled:opacity-50">
+                                className="rounded-xl cursor-pointer hover:-translate-y-0.5 hover:shadow-lg duration-300 bg-amber-400 px-8 py-3 font-semibold text-[#14173F] transition hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B5BDB] disabled:cursor-not-allowed disabled:opacity-50">
                                 {starting ? "Preparing your questions…" : "Start interview"}
                             </button>
                         </div>
@@ -278,32 +279,31 @@ export default function Interviewroom() {
                         <div className="font-bold lg:text-lg  rounded-2xl min-h-[75%] min-w-[80%] justify-center bg-white/50 flex items-center gap-1">{errorMsg}</div>
                     </div> : null : null}
                     <section className={`${phase !== "started" ? "hidden" : "grid"} m-4 mt-[-80] lg:m-8 p-2`}>
-                        <div className="bg-blue-100 flex justify-between px-4 rounded-2xl mb-4 h-17 items-center">
+                        <div className="bg-blue-100 dark:bg-black flex justify-between px-4 rounded-2xl mb-4 h-17 items-center">
                             <div className="flex justify-between items-center">
                                 <div>
                                     <img src="/oratoai-logo.png" alt="oratoai-logo"
                                         className="w-12 h-12 lg:w-14 lg:h-14" />
                                 </div>
                                 <div className="mb-1">
-                                    <p className="text-xl font-bold lg:2xl text-blue-950">orato<span className="text-orange-500">ai</span></p>
-                                    <p className="font-semibold text-slate-500 mt-[-7] text-sm">Interview Room</p>
+                                    <p className="text-xl font-bold lg:2xl text-blue-950 dark:text-slate-200">orato<span className="text-orange-500">ai</span></p>
+                                    <p className="font-semibold text-slate-500 mt-[-7] text-sm dark:text-slate-400">Interview Room</p>
                                 </div>
                             </div>
-                            <div className={`${totalTimeLeft < 45 ? "bg-red-400/85 border-red-300 text-red-800" : "bg-white/95 border-slate-300 "} rounded-xl px-2 py-2 opacity-50 hover:opacity-85 border-2`}>
+                            <div className={`${totalTimeLeft < 45 ? "border-red-300 bg-red-200/85 hover:bg-red-200 dark:text-red-500 text-red-800" : "bg-white/95 border-slate-300 "} dark:bg-slate-200 dark:text-black rounded-xl px-2 py-2 opacity-50 hover:opacity-85 border-2`}>
                                 Time Left : <span>{formatTime(totalTimeLeft)}</span>
                             </div>
                         </div>
                     </section>
 
-                    <section className={` ${phase !== "started" ? "hidden" : "grid"} bg-blue-100 m-6 p-4 rounded-2xl`}>
+                    <section className={` ${phase !== "started" ? "hidden" : "grid"} bg-blue-100 dark:bg-slate-800/80 m-6 p-4 rounded-2xl`}>
                         <div className="place-items-center my-4 justify-center">
                             <div>
-                                <img src="/oratoai-logo.png" alt="oratoai-logo"
-                                    className={`w-24 h-24 lg:w-54 lg:h-54`} />
+                                <SpeakingLogo speaking={speaking} />
                             </div>
                         </div>
                         <div className="p-2 m-1 mt-4 flex mb-15">
-                            <p className="text-lg text-slate-700">
+                            <p className="text-lg text-slate-800 dark:text-slate-200">
                                 <span className="pr-1 font-semibold ">
                                     Q{quesCount + 1}.
                                 </span>
@@ -314,9 +314,9 @@ export default function Interviewroom() {
                             <button
                                 disabled={speaking}
                                 onClick={listening ? () => saveAns() : start}
-                                className={`${listening ? "shadow-lg" : ""} disabled:cursor-not-allowed bg-white relative hover:shadow-xl  rounded-full p-5 lg:p-6`}>
-                                <div className={`${listening ? "" : ""} p-4 rounded-full`}>
-                                    <Mic size={22} className={listening ? "text-blue-950 animate-pulse" : ""} />
+                                className={`${listening ? "shadow-lg" : ""} disabled:cursor-not-allowed transition bg-white dark:hover:shadow-slate-200/65 dark:bg-slate-300 relative hover:shadow-xl  rounded-full p-5 lg:p-6`}>
+                                <div className={`${listening ? "" : ""} cursor-pointer p-4 rounded-full`}>
+                                    <Mic size={22} className={listening ? "text-blue-950 animate-pulse" : "dark:text-blue-950"} />
                                 </div>
                                 <span className={`absolute pointer-events-none -z-10 inset-3 ${listening ? "animate-ping" : ""} rounded-full bg-green-300 `} />
                             </button>
@@ -325,19 +325,21 @@ export default function Interviewroom() {
                         <div className="flex gap-[5%] items-center sm:gap-[50%] justify-center py-4 mt-5">
                             <div>
                                 <button
-                                onClick={()=>speak(currentQuestion?.question)}
-                                className={`disabled:opacity-85 disabled:cursor-not-allowed hidden bg-white sm:flex py-3 transition items-center gap-1 px-3  hover:shadow-lg lg:px-5 lg:p-4 border-2 border-blue-800/85 hover:border-blue-950 hover:shadow-blue-950 rounded-xl  p-2`}
-                                disabled={speaking || listening}>
-                                Repeat question
-                                <Speech 
-                                size={20}/>
+                                    onClick={() => speak(currentQuestion?.question)}
+                                    className={`cursor-pointer disabled:opacity-85 dark:bg-slate-300 text-blue-950 disabled:cursor-not-allowed hidden bg-white sm:flex py-3 transition items-center gap-1 px-3  hover:shadow-lg lg:px-5 lg:p-4 border-2 border-blue-800/85 hover:border-blue-950 hover:shadow-blue-950 rounded-xl  p-2`}
+                                    disabled={speaking || listening}>
+                                    Repeat question
+                                    <Speech
+                                        className="text-blue-950"
+                                        size={20} />
                                 </button>
                                 <button
-                                onClick={()=>speak(currentQuestion?.question)}
-                                className={`disabled:opacity-85 disabled:cursor-not-allowed bg-white flex py-3 transition items-center gap-1 px-5 sm:hidden  hover:shadow-lg lg:px-5 lg:p-4 border-2 border-blue-800/85 hover:border-blue-950 hover:shadow-blue-950 rounded-xl  p-2`}
-                                disabled={speaking || listening}>
-                                <Speech 
-                                size={20}/>
+                                    onClick={() => speak(currentQuestion?.question)}
+                                    className={`cursor-pointer disabled:opacity-85 dark:bg-slate-300 disabled:cursor-not-allowed bg-white flex py-3 transition items-center gap-1 px-5 sm:hidden  hover:shadow-lg lg:px-5 lg:p-4 border-2 border-blue-800/85 hover:border-blue-950 hover:shadow-blue-950 rounded-xl  p-2`}
+                                    disabled={speaking || listening}>
+                                    <Speech
+                                        className="text-blue-950"
+                                        size={20} />
                                 </button>
                             </div>
                             <div>
@@ -346,7 +348,7 @@ export default function Interviewroom() {
                                     <button
                                         disabled={interim ? true : false}
                                         onClick={() => setQuesCount(prev => prev + 1)}
-                                        className="flex py-3 transition disabled:cursor-not-allowed items-center gap-1 px-3 text-white hover:shadow-lg lg:px-5 lg:p-4 bg-blue-800 border-2 border-blue-800 hover:border-2 hover:border-blue-950 hover:shadow-blue-950 rounded-xl  p-2">
+                                        className="flex py-3 cursor-pointer transition disabled:cursor-not-allowed items-center gap-1 px-3 text-white hover:shadow-lg lg:px-5 lg:p-4 bg-blue-800 border-2 border-blue-800 hover:border-2 hover:border-blue-950 hover:shadow-blue-950 rounded-xl  p-2">
                                         <ForwardIcon />
                                         <span className="lg:text-lg text-sm font-semibold">Next Question</span>
                                     </button>
@@ -366,20 +368,20 @@ export default function Interviewroom() {
 
                     {phase === 'done' ?
                         <div className="justify-center flex items-center p-4 mt-10">
-                            <div className="bg-blue-100 shadow-2xl shadow-blue-950 border-2 border-blue-800 m-4 w-full flex items-center justify-center min-h-30 rounded-2xl">
-                                <p className="text-blue-950 text-sm sm:text-xl">Congratulations!🥳 Your Interview is Completed.</p>
+                            <div className="bg-blue-100 transition-colors duration-300 dark:bg-slate-800/80 shadow-2xl shadow-blue-950 border-2 border-blue-800 dark:border m-4 w-full flex items-center justify-center min-h-30 rounded-2xl">
+                                <p className="text-blue-950 text-sm sm:text-xl dark:text-slate-200">Congratulations!🥳 Your Interview is Completed.</p>
                             </div>
                         </div>
                         : null}
 
                     <section className={`${phase !== "done" ? "hidden" : "grid"} m-4 mt-10 lg:m-8 p-1`}>
 
-                        <h1 className="font-bold text-blue-950 text-xl sm:text-2xl mb-5">
+                        <h1 className="font-bold dark:text-slate-200 text-blue-950 text-xl sm:text-2xl mb-5">
                             Results
                         </h1>
 
-                        <div className="h-max w-full bg-blue-100 rounded-2xl p-4 ">
-                            <div className="min-h-24 rounded-xl border-2 bg-white/65 border-slate-300 p-4">
+                        <div className="h-max w-full transition-colors duration-300 dark:bg-slate-800/80 bg-blue-100 rounded-2xl p-4 ">
+                            <div className="min-h-24 rounded-xl border bg-white/65 dark:bg-slate-700 border-slate-300 p-4">
 
                                 {results.length === 0 ?
                                     <div className="flex justify-center">You not given any answers...</div>
@@ -398,11 +400,11 @@ export default function Interviewroom() {
                             </div>
                         </div>
                         {phase === "done" ? <div>
-                            <h1 className="font-bold text-blue-950 text-xl sm:text-2xl mt-10 ">
+                            <h1 className="font-bold dark:text-slate-200 text-blue-950 text-xl sm:text-2xl mt-10 ">
                                 Overall Performance
                             </h1>
                             {evaluating ?
-                                <div className="h-max w-full bg-blue-100 rounded-2xl p-4 mt-5">
+                                <div className="h-max w-full transition-colors duration-300 dark:bg-slate-800/80 bg-blue-100 rounded-2xl p-4 mt-5">
                                     <div className="min-h-24 flex justify-center items-center gap-2 rounded-xl border-2 bg-white/65 border-slate-300 p-4">
                                         <div className="rounded-full border-4 border-blue-950 border-t-transparent animate-spin w-6 h-6"></div>Evaluating Results...
                                     </div>
@@ -410,13 +412,13 @@ export default function Interviewroom() {
                                 : null}
 
                             {results.length === 0 ?
-                                <div className="h-max w-full bg-blue-100 rounded-2xl p-4 mt-5">
+                                <div className="h-max w-full transition-colors duration-300 dark:bg-slate-800/80 bg-blue-100 rounded-2xl p-4 mt-5">
                                     <div className="flex justify-center">You not given any answers...</div>
                                 </div>
                                 : null}
 
-                            {overallEvaluation ? <div className="h-max w-full bg-blue-100 rounded-2xl p-4 mt-5">
-                                <div className="min-h-24 rounded-xl border-2 bg-white/65 border-slate-300 p-4">
+                            {overallEvaluation ? <div className="h-max w-full transition-colors duration-300 dark:bg-slate-800/80 bg-blue-100 rounded-2xl p-4 mt-5">
+                                <div className="min-h-24 rounded-xl border bg-white/65 dark:bg-slate-700 border-slate-300 p-4">
                                     <div className="border border-blue-950 p-4 rounded mb-4">
                                         <p className="font-light mb-2"><span className="font-bold">performanceLevel:</span> {overallEvaluation.performanceLevel}</p>
                                         <p><span className="font-semibold">English ({overallEvaluation.englishLevel}):</span> {overallEvaluation.englishScore}/5</p>
@@ -430,7 +432,7 @@ export default function Interviewroom() {
 
                         {phase === 'done' ?
                             <div className="justify-center flex items-center p-4 mt-25">
-                                <Link href={'/dashboard'} className="p-3 bg-amber-300 rounded-2xl px-4 hover:bg-amber-500/85 focus:bg-green-500">
+                                <Link href={'/dashboard'} onClick={() => setPhase("setup")} className="p-3 bg-amber-300 rounded-2xl px-4 hover:bg-amber-500/85 focus:bg-green-500">
                                     <span className="font-semibold text-black/95">Go to Dashboard</span>
                                 </Link>
                             </div>

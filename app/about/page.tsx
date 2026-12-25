@@ -33,88 +33,88 @@ export default function AboutPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen p-4 bg-blue-50">
+      <main className="min-h-screen p-4 dark:bg-black bg-blue-50">
         <div className="max-w-7xl place-self-center">
           <section className="m-5 mt-10">
-          <div className="bg-blue-100 p-6 lg:p-10 rounded-2xl">
-            <div className="flex items-center gap-3">
-              <img
-                src="/oratoai-logo.png"
-                alt="oratoai-logo"
-                className="w-12 h-12 lg:w-16 lg:h-16"
-              />
-              <p className="text-2xl font-bold text-blue-950">
-                orato<span className="text-orange-500">ai</span>
+            <div className="bg-blue-100 transition-colors duration-300 dark:bg-slate-800/80 p-6 lg:p-10 rounded-2xl">
+              <div className="flex items-center gap-3">
+                <img
+                  src="/oratoai-logo.png"
+                  alt="oratoai-logo"
+                  className="w-12 h-12 lg:w-16 lg:h-16"
+                />
+                <p className="text-2xl dark:text-slate-200 font-bold text-blue-950">
+                  orato<span className="text-orange-500">ai</span>
+                </p>
+              </div>
+              <h1 className="mt-6 dark:text-slate-200 text-2xl font-bold leading-tight tracking-tight text-blue-950 lg:text-5xl max-w-3xl">
+                We built the practice round we wished we had.
+              </h1>
+              <p className="mt-3 dark:text-slate-400 lg:mt-5 max-w-3xl text-sm lg:text-lg text-slate-600">
+                Most people prepare for interviews by reading answers in their head.
+                Then the real interview starts, they have to speak, and it all comes out differently.
+                oratoai lets you hear that difference before it counts.
               </p>
             </div>
-            <h1 className="mt-6 text-2xl font-bold leading-tight tracking-tight text-blue-950 lg:text-5xl max-w-3xl">
-              We built the practice round we wished we had.
-            </h1>
-            <p className="mt-3 lg:mt-5 max-w-3xl text-sm lg:text-lg text-slate-600">
-              Most people prepare for interviews by reading answers in their head.
-              Then the real interview starts, they have to speak, and it all comes out differently.
-              oratoai lets you hear that difference before it counts.
-            </p>
-          </div>
-        </section>
+          </section>
 
-        <section className="m-5 mt-10">
-          <h2 className="text-2xl lg:text-3xl font-bold text-blue-950">
-            What we believe
-          </h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {BELIEFS.map((b) => (
-              <div key={b.title} className="rounded-2xl bg-white p-6 shadow-sm">
-                <h3 className="text-lg font-semibold text-blue-950">{b.title}</h3>
-                <p className="mt-2 text-slate-600">{b.text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-
-        <section className="m-5 mt-10">
-          <div className="rounded-2xl bg-white p-6 lg:p-10 shadow-sm">
-            <h2 className="text-2xl lg:text-3xl font-bold text-blue-950">
-              What we listen for
+          <section className="m-5 mt-10">
+            <h2 className="text-2xl dark:text-slate-200 lg:text-3xl font-bold text-blue-950">
+              What we believe
             </h2>
-            <p className="mt-2 max-w-2xl text-slate-600">
-              A good interview answer is more than correct facts. We look at four things in every answer you give.
-            </p>
-            <dl className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
-              {MEASURES.map((m) => (
-                <div key={m.title} className="border-l-4 border-orange-400 pl-4">
-                  <dt className="font-semibold text-blue-950">{m.title}</dt>
-                  <dd className="mt-1 text-slate-600">{m.text}</dd>
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
+              {BELIEFS.map((b) => (
+                <div key={b.title} className="rounded-2xl bg-white transition-colors duration-300 dark:bg-slate-800/80 p-6 shadow-sm">
+                  <h3 className="text-lg font-semibold dark:text-slate-200 text-blue-950">{b.title}</h3>
+                  <p className="mt-2 text-slate-600 dark:text-slate-400">{b.text}</p>
                 </div>
               ))}
-            </dl>
-          </div>
-        </section>
+            </div>
+          </section>
 
 
-        <section className="m-5 mt-10 mb-10 flex flex-col items-center text-center">
-          <h2 className="text-xl lg:text-2xl font-bold text-blue-950">
-            Ready to hear how you sound?
-          </h2>
-          <p className="mt-2 text-slate-600">
-            Your first session takes as little as 5 minutes.
-          </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link
-              href="/dashboard"
-              className="p-3 bg-amber-400 rounded-2xl px-7 border-2 transition border-amber-500 hover:ring-2 hover:ring-amber-300 hover:bg-amber-500/85"
-            >
-              <span className="font-semibold text-black/95">Appear for Interview</span>
-            </Link>
-            <Link
-              href="/"
-              className="px-5 py-3 bg-white/55 rounded-2xl border-2 border-slate-400 font-semibold text-blue-950 hover:bg-white/85 transition"
-            >
-              Back to home
-            </Link>
-          </div>
-        </section>
+          <section className="m-5 mt-10">
+            <div className="rounded-2xl transition-colors duration-300 dark:bg-slate-800/80 bg-white p-6 lg:p-10 shadow-sm">
+              <h2 className="text-2xl dark:text-slate-200 lg:text-3xl font-bold text-blue-950">
+                What we listen for
+              </h2>
+              <p className="mt-2 dark:text-slate-400 max-w-2xl text-slate-600">
+                A good interview answer is more than correct facts. We look at four things in every answer you give.
+              </p>
+              <dl className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+                {MEASURES.map((m) => (
+                  <div key={m.title} className="border-l-4 border-orange-400 pl-4">
+                    <dt className="font-semibold text-blue-950 dark:text-slate-200">{m.title}</dt>
+                    <dd className="mt-1 text-slate-600 dark:text-slate-400">{m.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
+
+
+          <section className="m-5 mt-10 mb-10 flex flex-col items-center text-center">
+            <h2 className="text-xl dark:text-slate-200 lg:text-2xl font-bold text-blue-950">
+              Ready to hear how you sound?
+            </h2>
+            <p className="mt-2 dark:text-slate-400 text-slate-600">
+              Your first session takes as little as 5 minutes.
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <Link
+                href="/dashboard"
+                className="p-3 bg-amber-400 rounded-2xl px-7 border-2 transition border-amber-500 hover:ring-2 hover:ring-amber-300 hover:bg-amber-500/85"
+              >
+                <span className="font-semibold text-black/95">Appear for Interview</span>
+              </Link>
+              <Link
+                href="/dashboard"
+                className="px-5 py-3 dark:bg-slate-200 bg-white/55 rounded-2xl border-2 border-slate-400 font-semibold text-blue-950 hover:bg-white/85 transition"
+              >
+                Back to home
+              </Link>
+            </div>
+          </section>
         </div>
       </main>
       <Footer />

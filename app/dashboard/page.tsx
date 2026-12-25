@@ -53,7 +53,7 @@ export default function Dashboard() {
   return (
     <>
       <Navbar profilePic={user?.avatarUrl} />
-      <main className="min-h-screen bg-[#F6F7FB]">
+      <main className="min-h-screen transition-colors duration-300 dark:bg-black bg-[#F6F7F]">
         <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
 
           <section className="w-full h-auto flex items-center justify-center mt-5">
@@ -64,7 +64,7 @@ export default function Dashboard() {
                     className="w-24 h-24 lg:w-28 lg:h-28" />
                 </div>
                 <div className="mb-1 place-self-center">
-                  <p className="text-2xl font-bold lg:3xl text-blue-950">orato<span className="text-orange-500">ai</span></p>
+                  <p className="text-2xl font-bold lg:3xl dark:text-slate-200 text-blue-950">orato<span className="text-orange-500">ai</span></p>
                 </div>
                 <div className="place-self-center mt-[-6] text-slate-400 text-sm font-semibold">
                   Speak it. Score it. Own it.
@@ -79,20 +79,20 @@ export default function Dashboard() {
             </Link>
           </div>
 
-          <section className="rounded-3xl hover:-translate-y-0.5 hover:shadow-lg transition duration-200 bg-blue-100 p-6 sm:p-8">
+          <section className="rounded-3xl hover:-translate-y-0.5 hover:shadow-lg transition duration-300  dark:bg-slate-800/85 bg-blue-100 p-6 sm:p-8">
             <div className="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
               <div className="max-w-xl">
-                <span className="inline-flex text-blue-950 items-center gap-2 rounded-full bg-white/45 px-3 py-1 text-sm">
-                  <span aria-hidden>🔥</span> {user?.stats.currentStreak}-day streak. {user?.stats.currentStreak===0?"Lets make it from now!":"Keep it going today"}
+                <span className="inline-flex dark:text-slate-200  text-blue-950 items-center gap-2 rounded-full dark:bg-white/55 bg-white/45 px-3 py-1 text-sm">
+                  <span aria-hidden>🔥</span> {user?.stats.currentStreak}-day streak. {user?.stats.currentStreak === 0 ? "Lets make it from now!" : "Keep it going today"}
                 </span>
-                <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl text-blue-950">
+                <h1 className="dark:text-slate-200 mt-4 text-3xl font-semibold tracking-tight sm:text-4xl text-blue-950">
                   {greeting}, {user?.name}. Confidence is a skill. Practice it.
                 </h1>
-                <p className="mt-3 text-slate-500">
+                <p className="mt-3 dark:text-slate-400 text-slate-500">
                   Knowing the answer is half the job. Saying it well is the other half.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <Link href={'/dashboard'} className="p-3 hover:-translate-y-0.5 hover:shadow-lg transition duration-200 bg-white/60 hover:bg-white/85 hover:ring-2 hover:ring-slate-300 border border-slate-400/85  rounded-2xl px-4">
+                  <Link href={'/dashboard'} className="p-3 hover:-translate-y-0.5 hover:shadow-lg transition duration-200 bg-white/60  hover:bg-white/85 hover:ring-2 hover:ring-slate-300 border border-slate-400/85  rounded-2xl px-4">
                     <span className="font-semibold text-black/95">Review last session</span>
                   </Link>
                 </div>
@@ -101,21 +101,21 @@ export default function Dashboard() {
           </section>
 
           <section className="grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Your stats">
-            <div className="rounded-2xl hover:-translate-y-0.5 hover:shadow-lg transition duration-200 border border-[#E3E6F5] bg-blue-100 p-5 shadow-sm ">
-              <p className={"text-sm text-blue-950"}>Longest Streak</p>
-              <p className="mt-2 text-3xl font-semibold tracking-tight text-blue-950">{user?.stats.longestStreak ?? 0}</p>
+            <div className="rounded-2xl hover:-translate-y-0.5 hover:shadow-lg transition duration-200 border dark:border-slate-200/45 border-[#E3E6F5]  dark:bg-slate-800/85 bg-blue-100 p-5 shadow-sm ">
+              <p className={"text-sm dark:text-slate-200 text-blue-950"}>Longest Streak</p>
+              <p className="mt-2 text-3xl dark:text-slate-200 font-semibold tracking-tight text-blue-950">{user?.stats.longestStreak ?? 0}</p>
             </div>
-            <div className="rounded-2xl hover:-translate-y-0.5 hover:shadow-lg transition duration-200 border border-[#E3E6F5] bg-blue-100 p-5 shadow-sm ">
-              <p className={"text-sm text-blue-950"}>Session Completed</p>
-              <p className="mt-2 text-3xl font-semibold tracking-tight text-blue-950">{user?.stats.sessionsCompleted ?? 0}</p>
+            <div className="rounded-2xl hover:-translate-y-0.5 hover:shadow-lg transition duration-200 border dark:border-slate-200/45 border-[#E3E6F5]  dark:bg-slate-800/85 bg-blue-100 p-5 shadow-sm ">
+              <p className={"text-sm dark:text-slate-200 text-blue-950"}>Session Completed</p>
+              <p className="mt-2 text-3xl  dark:text-slate-200 font-semibold tracking-tight text-blue-950">{user?.stats.sessionsCompleted ?? 0}</p>
             </div>
-            <div className="rounded-2xl hover:-translate-y-0.5 hover:shadow-lg transition duration-200 border border-[#E3E6F5] bg-blue-100 p-5 shadow-sm">
-              <p className={"text-sm text-blue-950"}>Average Score</p>
-              <p className="mt-2 text-3xl font-semibold tracking-tight text-blue-950">{user?.stats.averageScore ?? 0} <span className="text-base font-medium text-slate-500">/5</span></p>
+            <div className="rounded-2xl hover:-translate-y-0.5 hover:shadow-lg transition duration-200 border dark:border-slate-200/45 border-[#E3E6F5]  dark:bg-slate-800/85 bg-blue-100 p-5 shadow-sm">
+              <p className={"text-sm dark:text-slate-200 text-blue-950"}>Average Score</p>
+              <p className="mt-2 text-3xl dark:text-slate-200 font-semibold tracking-tight text-blue-950">{user?.stats.averageScore ?? 0} <span className="text-base font-medium text-slate-500">/5</span></p>
             </div>
-            <div className="rounded-2xl hover:-translate-y-0.5 hover:shadow-lg transition duration-200 border border-[#E3E6F5] bg-blue-100 p-5 shadow-sm">
-              <p className={"text-sm text-blue-950"}>English Score</p>
-              <p className="mt-2 text-3xl font-semibold tracking-tight text-blue-950">{user?.stats.avgEnglishScore ?? 0}</p>
+            <div className="rounded-2xl hover:-translate-y-0.5 hover:shadow-lg transition duration-200 border dark:border-slate-200/45 border-[#E3E6F5]  dark:bg-slate-800/85 bg-blue-100 p-5 shadow-sm">
+              <p className={"text-sm dark:text-slate-200 text-blue-950"}>English Score</p>
+              <p className="mt-2 text-3xl dark:text-slate-200 font-semibold tracking-tight text-blue-950">{user?.stats.avgEnglishScore ?? 0}</p>
             </div>
           </section>
 
