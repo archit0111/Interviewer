@@ -6,12 +6,33 @@ import Footer from "@/components/footer/page";
 import Navbar from "@/components/navbar/page";
 import { IUser } from "@/types/user";
 import { useRouter } from "next/navigation";
+import { Check, Upload } from "lucide-react";
 
 
 export default function Dashboard() {
   const [greeting, setGreeting] = useState("Hi");
   const [user, setUser] = useState<IUser>();
   const router = useRouter();
+  const [file, setFile] = useState<File | null>(null);
+  const [status, setStatus] = useState("");
+
+  const onPick = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    if (f.size > 5 * 1024 * 1024) return setStatus("File must be under 5 MB!");
+    setFile(f);
+    setStatus("");
+  }
+
+  const upload = async () => {
+    if (!file) return;
+    setStatus("Uploading...");
+    const body = new FormData();
+    body.append("resume", file);
+    const res = await fetch("/api/resume", { method: "POST", body });
+    const data = await res.json();
+    setStatus(res.ok ? "Uploaded" : "data.error")
+  }
 
 
   useEffect(() => {
@@ -117,6 +138,32 @@ export default function Dashboard() {
               <p className={"text-sm dark:text-slate-200 text-blue-950"}>English Score</p>
               <p className="mt-2 text-3xl dark:text-slate-200 font-semibold tracking-tight text-blue-950">{user?.stats.avgEnglishScore ?? 0}</p>
             </div>
+          </section>
+
+          <div className="mt-10">
+            <h1 className="text-2xl">Try with your resume</h1>
+          </div>
+          <section className="mt-4 py-6 dark:bg-slate-800/80 bg-blue-100 p-4 rounded-2xl">
+            <div>
+              <input type="file"
+                accept=".pdf,.docx"
+                className="border border-dashed py-8 dark:border-slate-700 dark:border-2 border-slate-400 p-4 cursor-pointer hover:shadow dark:hover:shadow-slate-200/50 bg-white/55 rounded-xl block justify-self-center text-center"
+                onChange={onPick} />
+              {file
+                ?
+                <button onClick={upload}
+                  className={`${file ? "" : ""} bg-green-300 mt-4 gap-0.5 items-center justify-self-center flex p-1 px-2 hover:green-400 dark:hover:shadow-green-100 dark:text-slate-600 dark:hover:bg-green-400 transition cursor-pointer hover:shadow border border-green-700 rounded-2xl`}
+                  disabled={!file}>
+                  {status === "" ? <span className="flex items-center gap-0.5">
+                    <Upload size={18} />Upload resume
+                  </span> : status === "Uploaded" ? <span className="items-center flex gap-0.5"><Check />Uploaded</span> : status}
+                </button>
+                : null}
+            </div>
+          </section>
+
+          <section className={`${file?"":"hidden"} p-4 flex justify-center items-center`}>
+            <button className="rounded-xl focus:scale-95 cursor-pointer hover:-translate-y-0.5 hover:shadow-lg duration-300 bg-amber-400 px-8 py-3 font-semibold text-[#14173F] transition hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B5BDB] disabled:cursor-not-allowed disabled:opacity-50">Start Interview</button>
           </section>
 
         </div>
